@@ -16,9 +16,9 @@ The easiest way to start using TUAS is to use its pre-built components to simula
 
 The first example can be seen in the tutorials folder file.
 
-The first step is to calculate fluid mechanics of a pipe.
+The first step is to calculate fluid mechanics of a pipe. 
 
-To run all tutorials, type:
+To run all tutorials, (only available from v0.0.11 onwards) type:
 ```
 cargo test --release tutorials
 ```
