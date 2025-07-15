@@ -4,6 +4,11 @@ TUAS (Thermo-hydraulic Uniphase Advection and Convection Solver for Salt Flows) 
 meant to simulate salt flows. It was designed to simulate transient forced and natural circulation flows in real-time 
 as far as possible, simplifying the equations using the boussinesq approximation.
 
+# Pre-requisites
+
+I assume you know some basic object oriented programming in Rust, and also know how to use the 
+units of measure (UOM) package. 
+
 # Basic usage
 
 The easiest way to start using TUAS is to use its pre-built components to simulate flows through a pipe. 
@@ -11,7 +16,16 @@ The easiest way to start using TUAS is to use its pre-built components to simula
 
 The first example can be seen in the tutorials folder file.
 
+The first step is to calculate fluid mechanics of a pipe.
+
+To run all tutorials, type:
 ```
+cargo test --release tutorials
+```
+
+If you want to watch for changes using cargo-watch
+```
+cargo watch -x "test --release tutorials"
 ```
 
 
