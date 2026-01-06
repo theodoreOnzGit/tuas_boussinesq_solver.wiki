@@ -71,7 +71,46 @@ Note: DRACS stands for Direct Reactor Auxillary Cooling System.
 
 This is the rough overview of how CIET works
 
-# User Guide based on CIET Educational Simulator in V0.10 of TUAS
+# Forced Circulation for CIET Educational Simulator in V0.10 of TUAS
+
+Now, for forced circulation mode, we are using a pump to force fluid to flow through the reactor core.
+
+For this, we want to manually block flow through the natural circulation loop.
+<img width="1009" height="750" alt="image" src="https://github.com/user-attachments/assets/cdfe1f5a-1328-493e-a039-dcd828e8f152" />
+
+## Blocking Flow through the Natural Circulation Loop (DHX Branch)
+To block flow through the natural circulation loop, the first thing to do is click on the DHX STHE tab
+
+<img width="1023" height="409" alt="image" src="https://github.com/user-attachments/assets/f4688519-6536-4789-b351-28ce967904eb" />
+
+DHX STHE is short for DRACS Heat Exchanger Shell and Tube Heat Exchanger
+
+Once there, toggle the switch to block flow here:
+<img width="1310" height="526" alt="image" src="https://github.com/user-attachments/assets/0f4eb61c-0d9d-457a-8862-c6ce2d594d04" />
+
+If done correctly, the DHX Branch Flow blocked will be true.
+<img width="879" height="191" alt="image" src="https://github.com/user-attachments/assets/7d7aa4e6-562f-4ecb-a204-95b9d5e720e2" />
+
+Go back to the main page.
+<img width="879" height="191" alt="image" src="https://github.com/user-attachments/assets/2a049032-3818-47f2-b5d4-e5787cec8a62" />
+
+## Turning on the Pump
+
+Once at the main page, turn on the pump by shifting the slider.
+The flowmeter, FM-40 will tell you the amount of fluid flowing through the pump.
+
+<img width="1165" height="807" alt="image" src="https://github.com/user-attachments/assets/f9833529-a9c0-4509-856d-0ca38f455fc6" />
+
+The Flowmeter (FM), FM-40 here shows a mass flowrate of approximately 0.1136 kg/s. The pump is exerting a pressure of 8000 Pascals for this loop.
+
+<img width="1170" height="779" alt="image" src="https://github.com/user-attachments/assets/7518b01f-7693-4a20-93c5-b96f277c0f32" />
+
+Note that the pump can also run in reverse direction.
+
+<img width="1199" height="833" alt="image" src="https://github.com/user-attachments/assets/9d807e60-3ab8-462c-989c-0b02ce0223ec" />
+
+The Flowmeter (FM), FM-40 here shows a mass flowrate of approximately -0.0938 kg/s. The pump is exerting a pressure of -6000 Pascals for this loop.
+The negative number just means pressure in the reverse direction, not that there is literal negative pressure where we have a vacuum.
 
 
 
