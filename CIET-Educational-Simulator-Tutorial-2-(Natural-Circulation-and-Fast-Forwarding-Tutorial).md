@@ -63,7 +63,32 @@ natural circulation flowrates.
 
 Steady state is where the system flowrates and temperatures do not fluctuate with time anymore.
 
-Now for this, 
+Now for this, we can turn on the fast forward button.
 
 <img width="949" height="866" alt="image" src="https://github.com/user-attachments/assets/1fc9f158-7f2a-4f85-8f85-f61372e269f2" />
+
+Doing so, we can accelerate the simulation if computational resources are available.
+We can see that the simulation time is bigger than the elapsed time:
+
+<img width="931" height="890" alt="image" src="https://github.com/user-attachments/assets/15bdcd5d-1212-46c4-b32d-3cfd7a69e684" />
+
+Elapsed time is how much actual time has passed, wheras
+Simulation time measures how much time the CIET Educaitonal Simulator has progressed.
+
+You can turn off the fast forward button again by turning off the fast forward button.
+
+## Validation using CIET Natural Circulation Flows
+
+In my (Theodore's) conference paper presented in Nureth-21 in Korea, Busan,
+
+I gave a presentation detailing how the CIET Educational simulator was validated using experimental data from CIET.
+
+Three experimental datasets were given for various heater power settings and TCHX outlet temperature:
+
+<img width="814" height="361" alt="image" src="https://github.com/user-attachments/assets/e829a4dc-dcb5-46c5-afb9-ee2bf607e7ab" />
+
+<img width="873" height="377" alt="image" src="https://github.com/user-attachments/assets/da21aaa6-4943-4bf8-8f73-d82ebaffe936" />
+
+<img width="827" height="397" alt="image" src="https://github.com/user-attachments/assets/d8cabac2-1b68-429d-bfff-287fecf31c3f" />
+
 
