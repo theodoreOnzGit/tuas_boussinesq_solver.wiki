@@ -85,8 +85,9 @@ I gave a presentation detailing how the CIET Educational simulator was validated
 
 <img width="553" height="406" alt="image" src="https://github.com/user-attachments/assets/04d4ec07-e192-4b36-b218-1656f7529267" />
 
-This was based on
-three experimental datasets were given for various heater power settings and TCHX outlet temperature:
+This was based on three experimental datasets were given for various heater power settings and TCHX outlet temperature. 
+
+At those settings, the following tables show the resulting mass flowrates the CIET Educational Simulator gave:
 
 <img width="814" height="361" alt="image" src="https://github.com/user-attachments/assets/e829a4dc-dcb5-46c5-afb9-ee2bf607e7ab" />
 
@@ -94,7 +95,7 @@ three experimental datasets were given for various heater power settings and TCH
 
 <img width="827" height="397" alt="image" src="https://github.com/user-attachments/assets/d8cabac2-1b68-429d-bfff-287fecf31c3f" />
 
-We can attempt to replicate some of these experimental results. 
+We can attempt to replicate some of these simulation results. 
 
 Let's try replicating set B8 or B9 since the heater is around 3 kW.
 
@@ -113,5 +114,11 @@ I'm going to use the fast forward button to accelerate the simulation's progress
 Go have a coffee and come back later after the simulation has settled out:
 <img width="990" height="878" alt="image" src="https://github.com/user-attachments/assets/e816c1a9-676d-4543-88ab-1f0de7561c52" />
 
+After settling out:
 
+<img width="990" height="885" alt="image" src="https://github.com/user-attachments/assets/f8a421a2-c5ef-47d7-9836-b31af8f9ec08" />
 
+Looks like the results match close enough!
+<img width="815" height="403" alt="image" src="https://github.com/user-attachments/assets/2b8f89a5-004d-4801-9718-fb15165c72d7" />
+
+And that's it, you know how to use the CIET Educational Simulator in fast forward mode.
