@@ -31,6 +31,40 @@ It is not exactly publicly available, but I can provide snippets of information 
 <img width="720" height="614" alt="image" src="https://github.com/user-attachments/assets/f2505e28-247d-4ba7-b2b4-ede789288b51" />
 
 
+# Why Rust?
+
+## Compilers, Speed and Ease of use
+The language of choice I used was
+Rust. Rust was chosen because it made memory safety and concurrency easier with its borrow
+checker and helpful compiler. It also tends to be less verbose and cognitively complex than C
+or C++ [Ardito et al., 2021]. Additionally it is a systems level code that can be used for high
+speed applications with speed comparable to C and C++. Furthermore, it contains useful
+libraries such as the Units of Measure (uom) library [Boutin, 2022] and various numerical
+solver libraries such as peroxide [Kim, 2022] which can help perform numerical calculations.
+The uom library forces unit safety which prevents accidental addition of two quantities of
+the wrong units. This has proven very helpful in reducing computational errors during code
+development of the digital twin.
+
+## Fearless Concurrency in Rust 
+
+Rust was used in preference to C and C# because of
+concurrency issues within the latter codes. In C#, data races occured frequently during unit
+testing (via xUnit [James Newkirk, 2022]) likely as these unit tests were accessing shared
+libraries in a multithreaded manner. Thus, exceptions were thrown once every ten to twenty
+unit tests. For the non computer science reader, data races and race conditions usually occur
+because two parallel processes try to access and change the same piece of data concurrently.
+The net result of this is that the same function can return different values depending on
+which process finishes first. These functions are in a sense “racing” against each other, and
+hence the name of “data race” and “race condition”. This is most commonly encountered
+during parallelisation. While parallel computing is not used in this work, it may be required
+in future if extra speed is needed. Thus, writing in a language that has built in safeguards
+against such data races is also a decision meant to enable less frustration with parallelism in
+future.
+Rust has built in safeguards against such data races in that code will generally not compile
+if it tends to cause data races. Therefore, Rust was preferred over C#, C and C++, which
+lacks these comprehensive compile time checks.
+
+
 # Credits
 
 My master's thesis was contributed and completed in Spring 2023 (may 2023).
