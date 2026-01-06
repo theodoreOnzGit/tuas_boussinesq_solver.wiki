@@ -8,3 +8,19 @@ This wiki is intended to provide information on:
 3. Explain theory and limitations behind the use of TUAS and the simulators provided
 4. Give a walkthrough of source code for advanced developer usage, so as to extend TUAS
 
+# Prerequisites for compiling CIET Educational Simulator from source
+
+From a fresh linux mint install, you will need
+
+1. Rustup for Rust 
+
+```
+rustup update stable
+```
+
+2. libraries 
+
+These are libraries for compiling ciet educational simualtor
+```
+sudo apt install libopenblas-dev libssl-dev
+```
