@@ -4,7 +4,7 @@ pumps and heaters in the forced circulation loop.
 
 You should also have learnt how to read temperatures from the graphs available. 
 
-## Valve setup
+# Valve setup
 
 For natural circulation mode, the CTAH Branch should be blocked, and the DHX branch should be open.
 <img width="1329" height="398" alt="image" src="https://github.com/user-attachments/assets/a05da696-dff6-46cd-a244-67cef88a1ab5" />
@@ -19,21 +19,21 @@ For natural circulation, the flow should proceed in this direction.
 
 <img width="985" height="744" alt="image" src="https://github.com/user-attachments/assets/63385488-e44e-4d24-b41d-27d35f558054" />
 
-## Turning on the heater
+# Turning on the heater
 
 For natural circulation flows, there are no pumps to activate. You only need to ensure that no flow proceeds through the CTAH branch.
 
 Turn on the heater to 10 kW to start natural circulation flow
 <img width="1001" height="866" alt="image" src="https://github.com/user-attachments/assets/5b4fda55-e2c4-49da-ae5b-b313d3e1e290" />
 
-## Monitoring mass flowrates
+# Monitoring mass flowrates
 
 For mass flowrate monitoring, we use FM20 and FM60 to monitor mass flowrates for natural 
 circulation in the primary loop and DRACS loop respectively.
 <img width="1003" height="764" alt="image" src="https://github.com/user-attachments/assets/e1ddf2fb-85cb-4c12-bb86-9c1a16972cd7" />
 
 
-## Safety Shutdown
+# Safety Shutdown
 
 You will notice that after some time, the heater switches off
 
@@ -56,7 +56,7 @@ For natural circulation, the maximum power recommended is around 3 kW.
 
 Let's set the heater at 3 kW
 
-## Fast Forwarding
+# Fast Forwarding
 
 Now for natural circulation, we are sometimes interested in the steady state 
 natural circulation flowrates.
@@ -77,7 +77,7 @@ Simulation time measures how much time the CIET Educaitonal Simulator has progre
 
 You can turn off the fast forward button again by turning off the fast forward button.
 
-## Validation using CIET Natural Circulation Flows
+# Validation using CIET Natural Circulation Flows
 
 In my (Theodore's) conference paper presented in Nureth-21 in Korea, Busan,
 
