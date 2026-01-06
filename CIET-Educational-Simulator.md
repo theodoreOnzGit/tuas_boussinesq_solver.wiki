@@ -132,7 +132,39 @@ In addition to the colours, there will be temperatures at various points in the 
 
 For example, temperatures before and after the heater.
 
+<img width="650" height="508" alt="image" src="https://github.com/user-attachments/assets/891a9b37-06f8-44f0-bf6c-e141b7dd4973" />
 
+And temepratures before and after the Cooler. 
+This cooler here is called the Coiled Tube Air Heater (CTAH), or "cheetah".
+
+<img width="514" height="305" alt="image" src="https://github.com/user-attachments/assets/b746dc96-8b3b-41f6-9e80-e26c62e996df" />
+
+For more detailed look at temperature graphs, one can use the tabs in order to look at them more closely.
+For example, you can go to the CTAH tab.
+
+<img width="1184" height="420" alt="image" src="https://github.com/user-attachments/assets/a32edcf6-5502-4e80-a5e1-5fa57415b37e" />
+
+Here you can find graphs for the inlet and outlet temperature of the CTAH vs Time, and for those interested, the heat transfer coefficient 
+of the CTAH vs time as well.
+
+<img width="898" height="915" alt="image" src="https://github.com/user-attachments/assets/bffbed37-79bb-4c66-a943-b31c0a61e8f3" />
+
+## Controlling the Cooling in the CTAH
+
+The cooler in CIET is controlled at the backend by a simple PID controller, programmed to work in real-time.
+On the user's end, the user need only manage the target outlet temperature after the cooler, and the controller does the rest.
+
+<img width="540" height="439" alt="image" src="https://github.com/user-attachments/assets/e25aab89-c993-4eb5-b9b5-ec17db7ecd1c" />
+
+The outlet set point is adjusted using the slider.
+
+Let's adjust the set point to 50 degrees celsius.
+
+<img width="536" height="383" alt="image" src="https://github.com/user-attachments/assets/a3b7e8ad-4564-4382-be54-4722d842f621" />
+
+You will be able to see that the outlet temperature of the CTAH slowly rises.
+
+Congratulations, you now know the basics to controlling the CIET Educational Simulator in Forced Circulation Mode.
 
 # Prerequisites for compiling from source
 
