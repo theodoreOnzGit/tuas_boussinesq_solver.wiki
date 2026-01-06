@@ -166,19 +166,3 @@ You will be able to see that the outlet temperature of the CTAH slowly rises.
 
 Congratulations, you now know the basics to controlling the CIET Educational Simulator in Forced Circulation Mode.
 
-# Prerequisites for compiling from source
-
-From a fresh linux mint install, you will need
-
-1. Rustup for Rust 
-
-```
-rustup update stable
-```
-
-2. libraries 
-
-These are libraries for compiling ciet educational simualtor
-```
-sudo apt install libopenblas-dev libssl-dev
-```
