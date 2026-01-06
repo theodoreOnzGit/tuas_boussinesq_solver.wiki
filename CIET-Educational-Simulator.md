@@ -107,16 +107,20 @@ The Flowmeter (FM), FM-40 here shows a mass flowrate of approximately 0.1136 kg/
 
 Note that the pump can also run in reverse direction.
 
+## Reading the Flowmeter FM-40
 <img width="1199" height="833" alt="image" src="https://github.com/user-attachments/assets/9d807e60-3ab8-462c-989c-0b02ce0223ec" />
 
 The Flowmeter (FM), FM-40 here shows a mass flowrate of approximately -0.0938 kg/s. The pump is exerting a pressure of -6000 Pascals for this loop.
 The negative number just means pressure in the reverse direction, not that there is literal negative pressure where we have a vacuum.
 
+## Switching on the Heater (Simple Version)
 Now, to switch on the heater, use the slider here.
 
 <img width="1390" height="843" alt="image" src="https://github.com/user-attachments/assets/a7311f3a-9883-4f8f-bde5-3a9efd04f7ca" />
 
 CIET had a maximum power of 10 kW when it was running. So we will slide it to 10 kW.
+
+## Temperature Indicators in the Loop
 
 As the loop heats up, the colours of the pipe will start to change. This gives the user a rough visual guide as to how hot the loop is.
 <img width="1192" height="761" alt="image" src="https://github.com/user-attachments/assets/6d43a9ad-6b2e-43f6-b102-83ea1e361ea5" />
@@ -124,6 +128,9 @@ As the loop heats up, the colours of the pipe will start to change. This gives t
 The temperature scale can be found on the sidebar on the right.
 <img width="592" height="392" alt="image" src="https://github.com/user-attachments/assets/28a66f45-ab2d-498e-8200-0c6d47816c53" />
 
+In addition to the colours, there will be temperatures at various points in the loop displayed.
+
+For example, temperatures before and after the heater.
 
 
 
