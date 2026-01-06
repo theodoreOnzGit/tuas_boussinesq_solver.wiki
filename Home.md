@@ -8,7 +8,3 @@ This wiki is intended to provide information on:
 3. Explain theory and limitations behind the use of TUAS and the simulators provided
 4. Give a walkthrough of source code for advanced developer usage, so as to extend TUAS
 
-# Compact Integral Effects Test (CIET)
-
-
-<img width="677" height="787" alt="image" src="https://github.com/user-attachments/assets/59d43bae-d48e-4ee0-8124-4cdf3f65235f" />
