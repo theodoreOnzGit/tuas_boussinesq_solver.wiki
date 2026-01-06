@@ -83,12 +83,35 @@ In my (Theodore's) conference paper presented in Nureth-21 in Korea, Busan,
 
 I gave a presentation detailing how the CIET Educational simulator was validated using experimental data from CIET.
 
-Three experimental datasets were given for various heater power settings and TCHX outlet temperature:
+<img width="553" height="406" alt="image" src="https://github.com/user-attachments/assets/04d4ec07-e192-4b36-b218-1656f7529267" />
+
+This was based on
+three experimental datasets were given for various heater power settings and TCHX outlet temperature:
 
 <img width="814" height="361" alt="image" src="https://github.com/user-attachments/assets/e829a4dc-dcb5-46c5-afb9-ee2bf607e7ab" />
 
 <img width="873" height="377" alt="image" src="https://github.com/user-attachments/assets/da21aaa6-4943-4bf8-8f73-d82ebaffe936" />
 
 <img width="827" height="397" alt="image" src="https://github.com/user-attachments/assets/d8cabac2-1b68-429d-bfff-287fecf31c3f" />
+
+We can attempt to replicate some of these experimental results. 
+
+Let's try replicating set B8 or B9 since the heater is around 3 kW.
+
+We start by changing the heater power to 3.07 kW.
+You should do it not by shifting the slider, but by typing the values straight into the box as shown:
+
+<img width="962" height="749" alt="image" src="https://github.com/user-attachments/assets/442233b1-7388-4d30-a726-d1cd0e2b94d6" />
+
+For experimental set B9, the TCHX outlet temperature for the CIET Educational Simulator should be around 
+35 degrees celsius.
+
+<img width="920" height="728" alt="image" src="https://github.com/user-attachments/assets/3ebe4d1a-9d80-4031-b0eb-4df81c4dce55" />
+
+I'm going to use the fast forward button to accelerate the simulation's progress to steady state.
+
+Go have a coffee and come back later after the simulation has settled out:
+<img width="990" height="878" alt="image" src="https://github.com/user-attachments/assets/e816c1a9-676d-4543-88ab-1f0de7561c52" />
+
 
 
