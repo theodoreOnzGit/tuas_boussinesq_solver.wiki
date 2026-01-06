@@ -1,0 +1,69 @@
+# Intro
+In the previous tutorial, you should have already known how to use sliders and the 
+pumps and heaters in the forced circulation loop. 
+
+You should also have learnt how to read temperatures from the graphs available. 
+
+## Valve setup
+
+For natural circulation mode, the CTAH Branch should be blocked, and the DHX branch should be open.
+<img width="1329" height="398" alt="image" src="https://github.com/user-attachments/assets/a05da696-dff6-46cd-a244-67cef88a1ab5" />
+
+Toggle the DHX branch flow blocking mechanism until the DHX branch flow is not blocked. (You should see the false)
+<img width="889" height="333" alt="image" src="https://github.com/user-attachments/assets/f3a7e373-84e4-4627-b235-d8c369337806" />
+
+In the same way, toggle the CTAH branch flow blocking mechanism until the CTAH flow blocked indicator is true.
+<img width="927" height="462" alt="image" src="https://github.com/user-attachments/assets/95b02fd6-e222-4dad-ba8f-b97d249cf380" />
+
+For natural circulation, the flow should proceed in this direction.
+
+<img width="985" height="744" alt="image" src="https://github.com/user-attachments/assets/63385488-e44e-4d24-b41d-27d35f558054" />
+
+## Turning on the heater
+
+For natural circulation flows, there are no pumps to activate. You only need to ensure that no flow proceeds through the CTAH branch.
+
+Turn on the heater to 10 kW to start natural circulation flow
+<img width="1001" height="866" alt="image" src="https://github.com/user-attachments/assets/5b4fda55-e2c4-49da-ae5b-b313d3e1e290" />
+
+## Monitoring mass flowrates
+
+For mass flowrate monitoring, we use FM20 and FM60 to monitor mass flowrates for natural 
+circulation in the primary loop and DRACS loop respectively.
+<img width="1003" height="764" alt="image" src="https://github.com/user-attachments/assets/e1ddf2fb-85cb-4c12-bb86-9c1a16972cd7" />
+
+
+## Safety Shutdown
+
+You will notice that after some time, the heater switches off
+
+<img width="962" height="746" alt="image" src="https://github.com/user-attachments/assets/2c5a0e82-29f0-4d0d-8e6f-3e63b7f85378" />
+
+If you go to the heater tab, you can see roughly when it switched off:
+<img width="1070" height="994" alt="image" src="https://github.com/user-attachments/assets/eb1cd591-85cc-40df-9ce9-4bba705af051" />
+
+Why does this happen?
+
+In CIET, if the temperature of the oil gets too high, it will start to degrade and form nasty gunk choking the system.
+This may block flow, and cause temperature to rise even further. We want to avoid this and any reaction that causes a fire.
+
+To avoid this, a killswitch was programmed in CIET that prevents the temperature from getting too high.
+This killswitch shuts down the heater.
+The killswitch mechanism is also replicated in the CIET Educational Simulator so that it replicates the real CIET Experiment.
+
+Now, we want to turn on the heater. 
+For natural circulation, the maximum power recommended is around 3 kW. 
+
+Let's set the heater at 3 kW
+
+## Fast Forwarding
+
+Now for natural circulation, we are sometimes interested in the steady state 
+natural circulation flowrates.
+
+Steady state is where the system flowrates and temperatures do not fluctuate with time anymore.
+
+Now for this, 
+
+<img width="949" height="866" alt="image" src="https://github.com/user-attachments/assets/1fc9f158-7f2a-4f85-8f85-f61372e269f2" />
+
