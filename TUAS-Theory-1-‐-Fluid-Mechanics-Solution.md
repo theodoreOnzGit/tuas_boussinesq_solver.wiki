@@ -33,7 +33,9 @@ each pipe.
 
 Here, mi is the mass flowrate through each component.
 
-For momentum balances, we can say that at steady state, the pressure loss across the
+For momentum balances, this is simplified in a 1D form to a point such that 
+the pressure change across the entire branch (ie series of pipes) is equal. 
+In this case, we can say that at steady state, the pressure loss across the
 series of pipes is the sum of the of the pressure losses through each pipe component. This
 can be written as follows:
 
@@ -53,15 +55,17 @@ from my master's thesis shows:
 
 <img width="1313" height="429" alt="image" src="https://github.com/user-attachments/assets/8780cc01-7d4e-4ed2-9127-4b2daffcda2b" />
 
+Now, we have not quite considered hydrostatic pressure changes or any pressure sources 
+yet. For pressure changes across a branch, we simply sum of pressure losses across the pipes due to friction or form losses,
+any hydrostatic changes in pressure, as well as any pressure source such as pumps.
 
-For momentum balance, this is simplified in a 1D form to a point such that 
-the pressure change across the entire branch (ie series of pipes) is equal 
-to the sum of pressure losses across the pipes due to friction or form losses,
-any hydrostatic changes in pressure, as well as any pressure source 
-such as pumps.
-
+This is shown here:
 
 <img width="529" height="59" alt="image" src="https://github.com/user-attachments/assets/88774847-a73f-4edc-89ca-ae5c7459ea97" />
+
+Solution procedure for this individual branch of piping requires an iterative solution 
+procedure such as the Brent Dekker Algorithm, Newton Raphson method or Bisection method.
+
 
 # Structure of Control for CIET
 
