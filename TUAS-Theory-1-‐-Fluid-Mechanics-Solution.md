@@ -73,6 +73,13 @@ in Figure 3.4 of my master's thesis, stated here:
 
 <img width="628" height="637" alt="image" src="https://github.com/user-attachments/assets/1b7aea8a-fda7-4a3b-9003-c1b2788b42b6" />
 
+Where Eqs 3.12 and Eq 3.13 are:
+
+<img width="1179" height="122" alt="image" src="https://github.com/user-attachments/assets/ad00ea28-30ba-45c2-a371-aea38fe03587" />
+
+<img width="895" height="126" alt="image" src="https://github.com/user-attachments/assets/a9f4b7f6-b717-439f-9132-5ba1ca575da4" />
+
+
 
 # Structure of Control for CIET
 
