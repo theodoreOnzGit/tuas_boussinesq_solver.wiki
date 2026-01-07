@@ -66,7 +66,7 @@ This is shown here:
 Solution procedure for this individual branch of piping requires an iterative solution 
 procedure such as the Brent Dekker Algorithm, Newton Raphson method or Bisection method.
 
-# Solution Procedure for Series of Fluid Components (aka Branch)
+# Solution Procedure for Series of Fluid Components (aka Branch) for Isothermal Flow
 
 The solution procedure for a series of fluid components or branch is shown 
 in Figure 3.4 of my master's thesis, stated here:
