@@ -40,6 +40,7 @@ can be written as follows:
 <img width="398" height="105" alt="image" src="https://github.com/user-attachments/assets/302344b9-5508-4b39-b570-0553165ff555" />
 
 The pressure loss terms can be written as:
+
 <img width="478" height="111" alt="image" src="https://github.com/user-attachments/assets/6cf81d5a-97fe-4b66-9efd-0e3c3aab0bd5" />
 
 This can be seen from perry's chemical engineering handbook.
