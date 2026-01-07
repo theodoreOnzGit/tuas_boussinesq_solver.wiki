@@ -1,11 +1,42 @@
 # Introduction
 
-Much of this writeup is basically a summary of my (Theodore's) master's thesis written in UC Berkeley.
+For fluid mechanics, TUAS works via solution of simplified 
+momentum and mass balances. We first consider an isothermal case of 
+incompressible flow through parallel branches. This is the simplest 
+case of fluid flow which is easiest to understand.
 
-This is:
-Ong, T. K. C. (2023). Development of an Isothermal-Flow Digital Twin for the Compact Integral Effects Test (Doctoral dissertation, MA thesis. University of California, Berkeley).
+Much of this writeup is basically a summary of my (Theodore's) 
+master's thesis written in UC Berkeley.
 
-It is not exactly publicly available, but I can provide snippets of information valuable for documenting TUAS.
+This is: Ong, T. K. C. (2023). Development of an 
+Isothermal-Flow Digital Twin for the Compact Integral Effects 
+Test (Doctoral dissertation, MA thesis. University of California, Berkeley).
+
+
+It is not exactly publicly available, but I can provide snippets of 
+information from it valuable for documenting TUAS.
+
+
+# Series of Pipes (Isothermal-Flow) Mass and Momentum Balances
+Suppose we have fluid flowing through a series of pipes. This is liquid 
+which does not change density. This series of pipes is connected to 
+form a branch. 
+
+The mass balance here is trivial, as there is no mass accumulation through 
+the pipes. And whatever shapes the pipes are in, provided there are no 
+leaks, the mass flowrate through all pipes are equal. Of course, the 
+velocities may differ based on Bernoulli's Equation, but the mass flowrate 
+through the pipes is the same. And there is no mass accumulation within 
+each pipe.
+
+For momentum balance, this is simplified in a 1D form to a point such that 
+the pressure change across the entire branch (ie series of pipes) is equal 
+to the sum of pressure losses across the pipes due to friction or form losses,
+any hydrostatic changes in pressure, as well as any pressure source 
+such as pumps.
+
+
+<img width="529" height="59" alt="image" src="https://github.com/user-attachments/assets/88774847-a73f-4edc-89ca-ae5c7459ea97" />
 
 # Structure of Control for CIET
 
