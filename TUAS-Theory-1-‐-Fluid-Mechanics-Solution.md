@@ -79,7 +79,8 @@ Where Eqs 3.12 and Eq 3.13 are:
 
 <img width="895" height="126" alt="image" src="https://github.com/user-attachments/assets/a9f4b7f6-b717-439f-9132-5ba1ca575da4" />
 
-
+Using this procedure, we have found a way to iteratively find mass flowrate over each
+branch given a pressure change. 
 
 # Structure of Control for CIET
 
