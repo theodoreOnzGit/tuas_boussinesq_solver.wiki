@@ -29,6 +29,29 @@ velocities may differ based on Bernoulli's Equation, but the mass flowrate
 through the pipes is the same. And there is no mass accumulation within 
 each pipe.
 
+<img width="229" height="68" alt="image" src="https://github.com/user-attachments/assets/1795b78c-795f-4ba9-ac37-4ec63441423e" />
+
+Here, mi is the mass flowrate through each component.
+
+For momentum balances, we can say that at steady state, the pressure loss across the
+series of pipes is the sum of the of the pressure losses through each pipe component. This
+can be written as follows:
+<img width="398" height="105" alt="image" src="https://github.com/user-attachments/assets/302344b9-5508-4b39-b570-0553165ff555" />
+
+The pressure loss terms can be written as:
+<img width="478" height="111" alt="image" src="https://github.com/user-attachments/assets/6cf81d5a-97fe-4b66-9efd-0e3c3aab0bd5" />
+
+This can be seen from perry's chemical engineering handbook.
+
+<img width="1313" height="118" alt="image" src="https://github.com/user-attachments/assets/70cd0473-872e-47b0-b03e-356acdaf29ef" />
+
+In TUAS, we often don't calculate using fluid velocity directly, but we want to 
+calculate everything in terms of mass flowrate. This is similar to CIET, as this excerpt 
+from my master's thesis shows:
+
+<img width="1313" height="429" alt="image" src="https://github.com/user-attachments/assets/8780cc01-7d4e-4ed2-9127-4b2daffcda2b" />
+
+
 For momentum balance, this is simplified in a 1D form to a point such that 
 the pressure change across the entire branch (ie series of pipes) is equal 
 to the sum of pressure losses across the pipes due to friction or form losses,
