@@ -66,6 +66,13 @@ This is shown here:
 Solution procedure for this individual branch of piping requires an iterative solution 
 procedure such as the Brent Dekker Algorithm, Newton Raphson method or Bisection method.
 
+# Solution Procedure for Series of Fluid Components (aka Branch)
+
+The solution procedure for a series of fluid components or branch is shown 
+in Figure 3.4 of my master's thesis, stated here:
+
+<img width="628" height="637" alt="image" src="https://github.com/user-attachments/assets/1b7aea8a-fda7-4a3b-9003-c1b2788b42b6" />
+
 
 # Structure of Control for CIET
 
@@ -81,10 +88,6 @@ procedure such as the Brent Dekker Algorithm, Newton Raphson method or Bisection
 
 <img width="529" height="59" alt="image" src="https://github.com/user-attachments/assets/88774847-a73f-4edc-89ca-ae5c7459ea97" />
 
-
-# Solution Procedure for Series of Fluid Components
-
-<img width="628" height="637" alt="image" src="https://github.com/user-attachments/assets/1b7aea8a-fda7-4a3b-9003-c1b2788b42b6" />
 
 # Solution Procedure for Parallel Branches of Fluid Components
 
