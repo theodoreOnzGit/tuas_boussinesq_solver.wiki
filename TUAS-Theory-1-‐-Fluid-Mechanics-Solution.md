@@ -36,6 +36,7 @@ Here, mi is the mass flowrate through each component.
 For momentum balances, we can say that at steady state, the pressure loss across the
 series of pipes is the sum of the of the pressure losses through each pipe component. This
 can be written as follows:
+
 <img width="398" height="105" alt="image" src="https://github.com/user-attachments/assets/302344b9-5508-4b39-b570-0553165ff555" />
 
 The pressure loss terms can be written as:
