@@ -82,6 +82,25 @@ Where Eqs 3.12 and Eq 3.13 are:
 Using this procedure, we have found a way to iteratively find mass flowrate over each
 branch given a pressure change. 
 
+For a single loop, we can model the branch as having zero pressure change. Ie the 
+sum of hydrostatic pressure and pressure source contributions must equal the pressure
+drop. 
+
+# Solution Procedure for Parallel Branches of Fluid Components
+
+Unfortunately, flow for a reactor cannot always flow neatly in one single loop.
+More often than not, we have flow branching into parallel branches.
+
+To solve the flow across parallel branches, we first assume a net flowrate ($m_total$) through 
+the set of parallel branches. We would then guess the pressure
+change across each branch to obtain the mass flowrate through each branch . Once this
+is done, we sum the mass flowrates across all branches to see if it equals $m_total$. 
+If the error is too large, we
+iteratively guess the pressure change until the desired $m_total$ is reached.
+
+<img width="720" height="614" alt="image" src="https://github.com/user-attachments/assets/f2505e28-247d-4ba7-b2b4-ede789288b51" />
+
+
 # Structure of Control for CIET
 
 <img width="606" height="864" alt="image" src="https://github.com/user-attachments/assets/1a84355f-9147-4ae3-87b6-c88a2be3f079" />
@@ -97,9 +116,6 @@ branch given a pressure change.
 <img width="529" height="59" alt="image" src="https://github.com/user-attachments/assets/88774847-a73f-4edc-89ca-ae5c7459ea97" />
 
 
-# Solution Procedure for Parallel Branches of Fluid Components
-
-<img width="720" height="614" alt="image" src="https://github.com/user-attachments/assets/f2505e28-247d-4ba7-b2b4-ede789288b51" />
 
 
 # Why Rust?
