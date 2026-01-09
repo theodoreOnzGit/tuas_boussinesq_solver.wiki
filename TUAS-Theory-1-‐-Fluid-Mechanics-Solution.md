@@ -91,12 +91,12 @@ drop.
 Unfortunately, flow for a reactor cannot always flow neatly in one single loop.
 More often than not, we have flow branching into parallel branches.
 
-To solve the flow across parallel branches, we first assume a net flowrate ($m_total$) through 
+To solve the flow across parallel branches, we first assume a net flowrate (m_total) through 
 the set of parallel branches. We would then guess the pressure
 change across each branch to obtain the mass flowrate through each branch . Once this
-is done, we sum the mass flowrates across all branches to see if it equals $m_total$. 
+is done, we sum the mass flowrates across all branches to see if it equals m_total. 
 If the error is too large, we
-iteratively guess the pressure change until the desired $m_total$ is reached.
+iteratively guess the pressure change until the desired m_total is reached.
 
 <img width="720" height="614" alt="image" src="https://github.com/user-attachments/assets/f2505e28-247d-4ba7-b2b4-ede789288b51" />
 
