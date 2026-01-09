@@ -102,6 +102,17 @@ It is best to see the flowchart here, from my master's thesis:
 
 <img width="720" height="614" alt="image" src="https://github.com/user-attachments/assets/f2505e28-247d-4ba7-b2b4-ede789288b51" />
 
+# Nested Parallel Loops
+
+In theory, one could have a reactor setup of parallel branches, where some of the branches themselves branch into parallel branches.
+This results in nested parallel loops.
+
+The iterative procedure was found to be too costly for these solutions to be obtained in real-time. Hence, this was not pursued.
+
+For CIET, it was sufficient to model it as three branches in parallel. That is the upper limit of TUAS.
+
+# Code snippets and examples
+
 
 # Structure of Control for CIET
 
