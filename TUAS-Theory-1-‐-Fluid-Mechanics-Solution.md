@@ -115,7 +115,13 @@ For CIET, it was sufficient to model it as three branches in parallel. That is t
 
 ## Pipe Construction
 
+### Notes:
+
+For this section, we will use code from v0.10 of TUAS from here:
+
 https://github.com/theodoreOnzGit/tuas_boussinesq_solver/blob/main/src/lib/pre_built_components/ciet_isothermal_test_components/mod.rs
+
+
 
 ### Dimensioned Units
 
