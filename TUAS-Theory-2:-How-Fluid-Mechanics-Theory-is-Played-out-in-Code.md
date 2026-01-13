@@ -14,7 +14,7 @@ https://github.com/theodoreOnzGit/tuas_boussinesq_solver/blob/main/src/lib/pre_b
 
 ## Code Example for a CIET Pipe from v0.0.10
 
-```
+```rust
 /// Zweibaum, Nicolas. Experimental validation of passive safety 
 /// system models: Application to design and optimization of 
 /// fluoride-salt-cooled, high-temperature reactors. University of 
