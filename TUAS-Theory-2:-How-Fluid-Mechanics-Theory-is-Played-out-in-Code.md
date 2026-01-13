@@ -1,18 +1,20 @@
 # Introduction
 
-The simplest way to start using TUAS is to start constructing pipes straightaway.
+The simplest way to start using TUAS is to start constructing pipes and fluid components straightaway. In this wiki page,
+you will learn how to use TUAS at a basic level, by coding pipes, simulating mass flowrate through them, and 
+obtaining the pressure drop. You will also do obtain mass flowrate from pressure drop. This is done iteratively using 
+a brent-dekker or bisection approach
 
 # Pipe Construction
 
+To start constructing pipes, we look no further than in the following code example to construct pipes from CIET.
+For practical purposes, it is easier to copy/paste and modify the code rather than type it from scratch.
 
-
-## Notes:
+## Code Example for a CIET Pipe from v0.0.10
 
 For this section, we will use code from v0.0.10 of TUAS from here:
 
 https://github.com/theodoreOnzGit/tuas_boussinesq_solver/blob/main/src/lib/pre_built_components/ciet_isothermal_test_components/mod.rs
-
-## Code Example for a CIET Pipe from v0.0.10
 
 ```rust
 /// Zweibaum, Nicolas. Experimental validation of passive safety 
@@ -70,7 +72,37 @@ pub fn new_pipe_18(initial_temperature: ThermodynamicTemperature) -> InsulatedFl
 
 ```
 
+This is a Rust function to construct pipe 18 from CIET. Here, you will specify various materials used.
+
 ## Dimensioned Units
+
+The first thing you will notice is that we do not use floats, ie to say, decimal numbers, to build quantities.
+This is intentional because careless mistakes have been made due to differences in Units. 
+
+The syntax is quite verbose, and it takes some getting used to.
+However, this is very helpful because if you try adding pressure to mass, the code will throw you and error and not compile.
+
+The source code is here:
+https://github.com/iliekturtles/uom/tree/master
+
+Suppose you wanted to start constructing a pressure quantity, of 1 atmosphere,
+This is how you would do it:
+
+```rust
+use uom::si::f64::*;
+use uom::si::pressure::atmosphere;
+
+let fluid_pressure = Pressure::new::<atmosphere>(1.0);
+```
+Basically, you need to import all quantities using the first line, 
+the specific unit for pressure (atmosphere) in the second line.
+
+Finally, you use verbose syntax to construct the pressure quantity.
+
+If you need more examples, please refer to my video here:
+
+https://www.youtube.com/watch?v=t41VTw8-x-c&list=PLhPfNw4V4_YRzQ-vHkXMS-7M168CKm6Ti&index=7&t=4s
+
 
 ## Obtaining Pressure Drop from Mass Flowrate
 
