@@ -592,9 +592,67 @@ pub fn isothermal_ctah_and_heater_branch_validation_test(){
 
 ```
 
-## Obtaining Pressure Drop from Mass Flowrate
+In this case, the way to construct branches is over here.
+Supposing you have constructed branches earlier:
+
+```rust
+        // you'll now need to add this into a super collection
+        let mut ctah_and_heater_branches = 
+            FluidComponentSuperCollection::default();
+        ctah_and_heater_branches.set_orientation_to_parallel();
+        ctah_and_heater_branches.fluid_component_super_vector
+            .push(heater_branch);
+        ctah_and_heater_branches.fluid_component_super_vector
+            .push(ctah_branch);
+
+```
+
+Basically, there is a collection of branches, what we call a FluidComponentSuperCollection,
+and then we set the orientation to parallel. Of course, the branches are in parallel.
+
+Next, we push the branches into the vector contained within the FluidComponentSuperCollection.
+
+That's it!
 
 ## Obtaining Mass Flowrate from Pressure Drop
+
+Supposing you have a set of parallel branches, the pressure change across each branch is equal.
+
+You can then obtain the mass flowrate for each branch like so (it is in a vector):
+
+```rust
+        // once we have pressure change across each branch,
+        // then we can calculate mass flowrate.
+
+        let mass_flowrate_across_each_branch: Vec<MassRate> = 
+            ctah_and_heater_branches.
+            get_mass_flowrate_across_each_parallel_branch(
+                pressure_change_across_each_branch
+            );
+
+
+        // let's obtain the mass flowrate
+
+        let mut mass_flowrate_test: MassRate = 
+            *mass_flowrate_across_each_branch
+            .first()
+            .unwrap();
+
+
+```
+
+Note, since we are getting a mass flowrate vector, we are getting the flowrates through all branches. 
+You can check what the flowrate is for each branch by checking the vector.
+
+The order of the flowrates depends on which branch you added in first. 
+In this case, we pushed the heater branch first, then the CTAH branch.
+
+In that order, the mass flowrate across each branch is returned as heater branch mass flowrate first,
+then CTAH branch second.
+
+## Obtaining Pressure Drop from Mass Flowrate
+
+
 
 # Use of Language Server Protocol
 In using TUAS, you will find code that is quite verbose. It is better to use language server protocol (LSP) to navigate 
