@@ -652,8 +652,107 @@ then CTAH branch second.
 
 ## Obtaining Pressure Drop from Mass Flowrate
 
+Now, suppose we have three branches in parallel. How do we solve for mass flowrate across each branch if there is a pump 
+in some branches and natural circulation phenomena?
 
+For this, we make use of the fact that the *net* mass flowrate flowing through the set of parallel branches is zero kg/s.
+
+How does this work in code?
+
+For this, we refer to the isothermal branch solvers.
+```rust
+/// specific functions and traits meant to solve mass flowrate 
+/// and pressure drop for CIET only
+pub trait IsothermalCIETSolvers{
+
+    /// assuming the branch only contains the ctah and heater branch 
+    /// and the max flowrate is 0.25 kg/s
+    ///
+    /// we can solve for pressure change across each of the branches
+    /// 
+    fn isothermal_ciet_solve_pressure_change_across_each_branch_for_ctah_and_heater_branch(
+        ctah_and_heater_branch: &FluidComponentSuperCollection) -> Pressure {
+
+        let pressure_change_root = |pressure_change_pascals: f64| -> f64 {
+            //# both branches must be subject to the same
+            //# pressure change since they are in parallel
+
+            // given a pressure change, obtain the mass flowrate
+
+            let mass_flowrate_vector_kg_per_s: Vec<f64> = 
+                ctah_and_heater_branch
+                .fluid_component_super_vector
+                .iter()
+                .map(|branch: &FluidComponentCollection|{
+
+                    let pressure_change: Pressure = 
+                        Pressure::new::<pascal>(pressure_change_pascals);
+
+                    let branch_mass_flowrate = 
+                        branch.get_mass_flowrate_from_pressure_change(
+                            pressure_change);
+
+                    branch_mass_flowrate.get::<kilogram_per_second>()
+
+
+                })
+            .collect();
+
+
+            let total_mass_flowrate_ks_per_s: f64 = 
+                mass_flowrate_vector_kg_per_s.into_iter().sum();
+
+            return total_mass_flowrate_ks_per_s;
+        };
+
+        // let's get hydrostatic pressure (and pressure sources) next
+        // I can pick any branch to get hydrostatic pressure
+        //
+        // So I'll
+        // get the first element of the vector
+        //
+        // then apply zero mass flowrate
+        let hydrostatic_pressure: Pressure = 
+            ctah_and_heater_branch
+            .fluid_component_super_vector
+            .first() 
+            .unwrap()
+            .get_pressure_change(MassRate::ZERO); // 
+
+        let upper_bound: Pressure = 
+            hydrostatic_pressure +
+            Pressure::new::<pascal>(50000_f64);
+
+        let lower_bound: Pressure = 
+            hydrostatic_pressure +
+            Pressure::new::<pascal>(-50000_f64);
+
+
+        let mut convergency = SimpleConvergency { eps:1e-12_f64, max_iter:30 };
+
+
+        let pressure_change_pascals 
+            = find_root_brent(
+                upper_bound.get::<pascal>(),
+                lower_bound.get::<pascal>(),
+                &pressure_change_root,
+                &mut convergency).unwrap();
+
+
+        Pressure::new::<pascal>(pressure_change_pascals)
+
+
+    }
+
+}
+
+impl IsothermalCIETSolvers for FluidComponentSuperCollection {
+}
+
+```
 
 # Use of Language Server Protocol
+A final note before we continue to the next tutorial...
+
 In using TUAS, you will find code that is quite verbose. It is better to use language server protocol (LSP) to navigate 
 your way around TUAS. Else use AI or something to make your life easier.
