@@ -103,8 +103,92 @@ If you need more examples, please refer to my video here:
 
 https://www.youtube.com/watch?v=t41VTw8-x-c&list=PLhPfNw4V4_YRzQ-vHkXMS-7M168CKm6Ti&index=7&t=4s
 
+Along with those, you will determine many other quantities such as fluid pressure, solid pressure,
+hydraulic diameter and so on.
+
+## Fluid and Solid Pressure
+
+Now, the fluid and solid pressure are in theory used to calculate thermophysical properties for the fluid and solid.
+For example, density has some dependence on pressure. And fluid viscosity may also depend on pressure, especially if it is a 
+gas.
+
+However, in TUAS, this is not important. We deal with mostly incompressible fluids and solids. Hence pressure variations are 
+not taken into account. I just left this as 1 atmosphere as a space filler. In future, I may want to incorporate 
+the use of pressure in calculating thermophysical properties, but not in v0.0.10.
+
+## Pipe length, Flow Area and Hydraulic Diameter
+
+The length of the pipe is used to calculate pressure drop, and also elevation if the pipe is angled upwards or downward.
+
+Flow Area and Hydraulic diameter are used to calculate Reynolds number important for the friction factor correlations,
+and determining onset of turbulence.
+
+## Incline Angle
+
+The pipe may be inclined upwards or downwards. So there will be hydrostatic differences between the start 
+and end of the pipe. 
+
+## Form loss and surface roughness
+
+These are again, used to calculate pressure drop using Churchill's correlation. 
+
+Note that dimensionless quantities are specified using the Ratio quantity:
+
+```rust
+use uom::si::f64::*;
+use uom::si::ratio::ratio;
+let form_loss = Ratio::new::<ratio>(5.15);
+```
+## Heat Transfer settings
+
+The rest of the settings here pertain to heat transfer, we don't have to touch them at this time.
+
+```rust
+    let surface_roughness = Length::new::<millimeter>(0.015);
+    let shell_id = hydraulic_diameter;
+    let pipe_thickness = Length::new::<meter>(0.0027686);
+    let shell_od = shell_id + 2.0 * pipe_thickness;
+    let insulation_thickness = Length::new::<meter>(0.0508);
+    let pipe_shell_material = SolidMaterial::SteelSS304L;
+    let insulation_material = SolidMaterial::Fiberglass;
+    let pipe_fluid = LiquidMaterial::TherminolVP1;
+    let htc_to_ambient = HeatTransfer::new::<watt_per_square_meter_kelvin>(20.0);
+    // from SAM nodalisation, we have 2 nodes only, 
+    // now because there are two outer nodes, the 
+    // number of inner nodes is 2-2
+    let user_specified_inner_nodes = 2-2; 
+
+```
+
+Finally, the insulated component is constructed, and then returned in the function.
+This is essentially pipe 18 from CIET.
+
+```rust
+    let insulated_component = InsulatedFluidComponent::new_insulated_pipe(
+        initial_temperature, 
+        ambient_temperature, 
+        fluid_pressure, 
+        solid_pressure, 
+        flow_area, 
+        incline_angle, 
+        form_loss, 
+        shell_id, 
+        shell_od, 
+        insulation_thickness, 
+        pipe_length, 
+        hydraulic_diameter, 
+        pipe_shell_material, 
+        insulation_material, 
+        pipe_fluid, 
+        htc_to_ambient, 
+        user_specified_inner_nodes, 
+        surface_roughness);
+
+```
 
 ## Obtaining Pressure Drop from Mass Flowrate
+
+
 
 ## Obtaining Mass Flowrate from Pressure Drop
 
@@ -118,3 +202,7 @@ https://www.youtube.com/watch?v=t41VTw8-x-c&list=PLhPfNw4V4_YRzQ-vHkXMS-7M168CKm
 ## Obtaining Pressure Drop from Mass Flowrate
 
 ## Obtaining Mass Flowrate from Pressure Drop
+
+# Use of Language Server Protocol
+In using TUAS, you will find code that is quite verbose. It is better to use language server protocol (LSP) to navigate 
+your way around TUAS. Else use AI or something to make your life easier.
