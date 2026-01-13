@@ -113,6 +113,27 @@ For CIET, it was sufficient to model it as three branches in parallel. That is t
 
 # Code snippets and examples
 
+## Pipe Construction
+
+https://github.com/theodoreOnzGit/tuas_boussinesq_solver/blob/main/src/lib/pre_built_components/ciet_isothermal_test_components/mod.rs
+
+### Dimensioned Units
+
+### Obtaining Pressure Drop from Mass Flowrate
+
+### Obtaining Mass Flowrate from Pressure Drop
+
+## Branch Construction
+
+### Obtaining Pressure Drop from Mass Flowrate
+
+### Obtaining Mass Flowrate from Pressure Drop
+
+## Construction of sets of Parallel Branches
+
+### Obtaining Pressure Drop from Mass Flowrate
+
+### Obtaining Mass Flowrate from Pressure Drop
 
 # Structure of Control for CIET
 
