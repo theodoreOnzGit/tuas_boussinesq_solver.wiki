@@ -111,36 +111,6 @@ The iterative procedure was found to be too costly for these solutions to be obt
 
 For CIET, it was sufficient to model it as three branches in parallel. That is the upper limit of TUAS.
 
-# Code snippets and examples
-
-## Pipe Construction
-
-### Notes:
-
-For this section, we will use code from v0.10 of TUAS from here:
-
-https://github.com/theodoreOnzGit/tuas_boussinesq_solver/blob/main/src/lib/pre_built_components/ciet_isothermal_test_components/mod.rs
-
-
-
-### Dimensioned Units
-
-### Obtaining Pressure Drop from Mass Flowrate
-
-### Obtaining Mass Flowrate from Pressure Drop
-
-## Branch Construction
-
-### Obtaining Pressure Drop from Mass Flowrate
-
-### Obtaining Mass Flowrate from Pressure Drop
-
-## Construction of sets of Parallel Branches
-
-### Obtaining Pressure Drop from Mass Flowrate
-
-### Obtaining Mass Flowrate from Pressure Drop
-
 # Structure of Control for CIET
 
 <img width="606" height="864" alt="image" src="https://github.com/user-attachments/assets/1a84355f-9147-4ae3-87b6-c88a2be3f079" />
