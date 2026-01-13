@@ -318,7 +318,55 @@ pub fn ctah_branch_test(){
 
 ```
 
+The idea is, we construct an empty branch, and slowly add components to it.
+
+Constructing an empty branch where components are in series (order doesn't matter too much here, 
+but order your pipes properly so the code is neat and readable).
+
+```rust
+let mut ctah_branch = FluidComponentCollection::new_series_component_collection();
+    
+    ctah_branch.clone_and_add_component(&static_mixer_41_label_6);
+    ctah_branch.clone_and_add_component(&pipe_6a);
+    ctah_branch.clone_and_add_component(&ctah_vertical_label_7a);
+    ctah_branch.clone_and_add_component(&ctah_horizontal_label_7b);
+    ctah_branch.clone_and_add_component(&pipe_8a);
+    ctah_branch.clone_and_add_component(&static_mixer_40_label_8);
+    ctah_branch.clone_and_add_component(&pipe_9);
+    ctah_branch.clone_and_add_component(&pipe_10);
+    ctah_branch.clone_and_add_component(&pipe_11);
+    ctah_branch.clone_and_add_component(&pipe_12);
+    ctah_branch.clone_and_add_component(&ctah_pump);
+    ctah_branch.clone_and_add_component(&pipe_13);
+    ctah_branch.clone_and_add_component(&pipe_14);
+    ctah_branch.clone_and_add_component(&flowmeter_40_14a);
+    ctah_branch.clone_and_add_component(&pipe_15);
+    ctah_branch.clone_and_add_component(&pipe_16);
+    ctah_branch.clone_and_add_component(&branch_17);
+
+```
+
+By doing so, you have constructed a branch, by cloning all the components and adding them to the branch.
+We do a clone rather than transfer ownership because we want to do operator splitting. That is 
+solve the mass balances and energy balances separately, so that this process can be parallelised on different threads.
+
+
 ## Obtaining Pressure Drop from Mass Flowrate
+The syntax for obtaining pressure drop from mass flowrate is here:
+```rust
+    // let's check the hydrostatic pressure, 0.0 kg/s fluid flow 
+    {
+        let pipe_fluid_flow = MassRate::new::<kilogram_per_second>(0.0);
+
+        // and then let's get the pressure change
+
+        let series_pipe_pressure_change = ctah_branch.
+            get_pressure_change(pipe_fluid_flow);
+        
+    }
+
+```
+
 ## Obtaining Mass Flowrate from Pressure Drop
 
 # Construction of sets of Parallel Branches
