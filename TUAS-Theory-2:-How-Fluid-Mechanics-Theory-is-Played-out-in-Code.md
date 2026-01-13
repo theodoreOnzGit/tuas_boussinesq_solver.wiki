@@ -394,6 +394,204 @@ To obtain mass flowrate from pressure drop (or pressure change), use the followi
 
 # Construction of sets of Parallel Branches
 
+Now, in CIET or in reactors, fluid flow usually goes in more than one branch.
+Hence, we need to calculate pressure change and mass flowrate across multiple branches.
+
+
+For this, we consider the code here:
+
+https://github.com/theodoreOnzGit/tuas_boussinesq_solver/blob/main/src/lib/pre_built_components/ciet_isothermal_test_components/isothermal_ctah_heater_branch_test.rs
+
+Specifically, this test:
+```rust
+/// this is a isothermal pressure drop 
+/// validation test against experimental data for the 
+/// ctah and heater branch
+///
+#[test]
+pub fn isothermal_ctah_and_heater_branch_validation_test(){
+
+    /// the main difference with validation is that this 
+    /// compares the results of the present solver to that of the 
+    /// previous solver
+
+    // let's construct the branches with test pressures and obtain 
+    // mass flowrates
+    use uom::si::f64::*;
+    use super::ciet_branch_builders_isothermal::heater_branch_builder_isothermal_test;
+    use super::ciet_branch_builders_isothermal::ctah_branch_builder_isothermal_test;
+    use uom::si::mass_rate::kilogram_per_second;
+    use uom::si::pressure::pascal;
+    use uom::si::thermodynamic_temperature::degree_celsius;
+
+    fn validate_mass_flowrate_given_pressure_change(
+        test_pressure: Pressure,
+        expected_mass_flow: MassRate){
+        let validation_temperature = 
+            ThermodynamicTemperature::new::<degree_celsius>(20.0);
+        let heater_branch = heater_branch_builder_isothermal_test(validation_temperature);
+        let ctah_branch = ctah_branch_builder_isothermal_test(
+            test_pressure,
+            validation_temperature);
+
+        // expected flowrate 
+
+        // you'll now need to add this into a super collection
+        let mut ctah_and_heater_branches = 
+            FluidComponentSuperCollection::default();
+        ctah_and_heater_branches.set_orientation_to_parallel();
+        ctah_and_heater_branches.fluid_component_super_vector
+            .push(heater_branch);
+        ctah_and_heater_branches.fluid_component_super_vector
+            .push(ctah_branch);
+
+        // obtain flowrate 
+        // the overall pressure change across each branch must be
+        // equal
+        //
+        // the total mass flowrate through the collection of parallel 
+        // branches is zero
+        let pressure_change_across_each_branch = 
+            FluidComponentSuperCollection::
+            isothermal_ciet_solve_pressure_change_across_each_branch_for_ctah_and_heater_branch(
+                &ctah_and_heater_branches);
+
+
+
+
+        // once we have pressure change across each branch,
+        // then we can calculate mass flowrate.
+
+        let mass_flowrate_across_each_branch: Vec<MassRate> = 
+            ctah_and_heater_branches.
+            get_mass_flowrate_across_each_parallel_branch(
+                pressure_change_across_each_branch
+            );
+
+
+        // let's obtain the mass flowrate, it should be zero 
+        // or close to it 
+
+        let mut mass_flowrate_test: MassRate = 
+            *mass_flowrate_across_each_branch
+            .first()
+            .unwrap();
+
+        // get absolute value
+        mass_flowrate_test = mass_flowrate_test.abs();
+
+        // if mass flowrate is zero, use abs diff
+        if mass_flowrate_test.get::<kilogram_per_second>() == 0.0 {
+            approx::assert_abs_diff_eq!(
+                mass_flowrate_test.get::<kilogram_per_second>(),
+                expected_mass_flow.get::<kilogram_per_second>(),
+                epsilon=0.0);
+            return;
+        } else if mass_flowrate_test.get::<kilogram_per_second>() > 0.05 {
+            // max error is 5% 
+            //
+            // flowmeter reading error is 2%
+            // plus 50 pascals worth of mass flowrate,
+            // plus additional 3 % due to correlation error as the 
+            // experimental correlation is derived from data points read from 
+            // a graph
+            //
+            // give or take, 5% is reasonable
+            //
+            // according to the residual plots I plotted, anything below 
+            // mass flowrate of 0.05 would have error bars of about 80 Pa
+            //
+
+            approx::assert_relative_eq!(
+                mass_flowrate_test.get::<kilogram_per_second>().abs(),
+                expected_mass_flow.get::<kilogram_per_second>().abs(),
+                max_relative=0.05);
+
+        } else {
+
+            // for flowrates less than 0.05 kg/s
+            // larger error allowance is given
+
+            approx::assert_relative_eq!(
+                mass_flowrate_test.get::<kilogram_per_second>().abs(),
+                expected_mass_flow.get::<kilogram_per_second>().abs(),
+                max_relative=0.12);
+
+        }
+
+        
+
+    }
+
+    // now let's validate this across all flowrates 
+
+    validate_mass_flowrate_given_pressure_change(
+        Pressure::new::<pascal>(0.0), 
+        MassRate::new::<kilogram_per_second>(0.0)
+        );
+    validate_mass_flowrate_given_pressure_change(
+        Pressure::new::<pascal>(90.0), 
+        MassRate::new::<kilogram_per_second>(0.00263)
+        );
+    validate_mass_flowrate_given_pressure_change(
+        Pressure::new::<pascal>(180.0), 
+        MassRate::new::<kilogram_per_second>(0.00527)
+        );
+    validate_mass_flowrate_given_pressure_change(
+        Pressure::new::<pascal>(480.0), 
+        MassRate::new::<kilogram_per_second>(0.0127)
+        );
+    validate_mass_flowrate_given_pressure_change(
+        Pressure::new::<pascal>(970.0), 
+        MassRate::new::<kilogram_per_second>(0.0236)
+        );
+    validate_mass_flowrate_given_pressure_change(
+        Pressure::new::<pascal>(1960.0), 
+        MassRate::new::<kilogram_per_second>(0.0418)
+        );
+    validate_mass_flowrate_given_pressure_change(
+        Pressure::new::<pascal>(3950.0), 
+        MassRate::new::<kilogram_per_second>(0.0706)
+        );
+    validate_mass_flowrate_given_pressure_change(
+        Pressure::new::<pascal>(5940.0), 
+        MassRate::new::<kilogram_per_second>(0.0938)
+        );
+    validate_mass_flowrate_given_pressure_change(
+        Pressure::new::<pascal>(7930.0), 
+        MassRate::new::<kilogram_per_second>(0.114)
+        );
+    validate_mass_flowrate_given_pressure_change(
+        Pressure::new::<pascal>(9930.0), 
+        MassRate::new::<kilogram_per_second>(0.132)
+        );
+    validate_mass_flowrate_given_pressure_change(
+        Pressure::new::<pascal>(11930.0), 
+        MassRate::new::<kilogram_per_second>(0.148)
+        );
+    validate_mass_flowrate_given_pressure_change(
+        Pressure::new::<pascal>(14920.0), 
+        MassRate::new::<kilogram_per_second>(0.170)
+        );
+    validate_mass_flowrate_given_pressure_change(
+        Pressure::new::<pascal>(15920.0), 
+        MassRate::new::<kilogram_per_second>(0.177)
+        );
+    
+    //// reverse flow tests (later)
+    //validate_mass_flowrate_given_pressure_change(
+    //    Pressure::new::<pascal>(-2000.0), 
+    //    MassRate::new::<kilogram_per_second>(-0.0418)
+    //    );
+    //validate_mass_flowrate_given_pressure_change(
+    //    Pressure::new::<pascal>(-10000.0), 
+    //    MassRate::new::<kilogram_per_second>(-0.132)
+    //    );
+
+}
+
+```
+
 ## Obtaining Pressure Drop from Mass Flowrate
 
 ## Obtaining Mass Flowrate from Pressure Drop
