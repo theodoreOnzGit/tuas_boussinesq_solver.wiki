@@ -650,16 +650,29 @@ In this case, we pushed the heater branch first, then the CTAH branch.
 In that order, the mass flowrate across each branch is returned as heater branch mass flowrate first,
 then CTAH branch second.
 
-## Obtaining Pressure Drop from Mass Flowrate
+## Obtaining Pressure Drop or change from Mass Flowrate
+
+This section talks about how we obtain pressure drop or change given a set mass flowrate across the branches.
+
+Suppose we have fluid from one pipe splitting into two parallel paths. Some fluid flows through the first path,
+let's call this branch A, and the remaining goes through branch B. Given mass balance equations, the sum of fluid flowing 
+through branch A and B must equal to the mass flowrate flowing from the original pipe. This also holds true if the 
+fluid in one of the pipes flows in reverse, eg Branch A.
+
+In the special case that the net flowrate through the branches is zero, then the positive flow through Branch A must 
+equal the negative flow through branch B. Essentially, branch A and B form a complete loop.
 
 Now, suppose we have three branches in parallel. How do we solve for mass flowrate across each branch if there is a pump 
 in some branches and natural circulation phenomena?
 
-For this, we make use of the fact that the *net* mass flowrate flowing through the set of parallel branches is zero kg/s.
+Again, we make use of the fact that the *net* mass flowrate flowing through the set of parallel branches is zero kg/s. 
 
 How does this work in code?
 
-For this, we refer to the isothermal branch solvers.
+### Two Branch Case
+For this, we refer to the isothermal branch solvers. 
+
+Let's start with a two branch case.
 ```rust
 /// specific functions and traits meant to solve mass flowrate 
 /// and pressure drop for CIET only
@@ -751,8 +764,23 @@ impl IsothermalCIETSolvers for FluidComponentSuperCollection {
 
 ```
 
+What's going on here?
+
+Firstly, understand that when we are solving for flow across the branches, 
+
+ 
+
+(TBC)
+
+### Three Branch Case
+
+For CIET, the flow in the primary loop is essentially parallel flow through three branches. 
+Again, the sum of fluid flowing through these three branches is zero kg/s.
+
+(Under construction) 
+
 # Use of Language Server Protocol
-A final note before we continue to the next tutorial...
+A final note before we continue to the next bit of documentation...
 
 In using TUAS, you will find code that is quite verbose. It is better to use language server protocol (LSP) to navigate 
 your way around TUAS. Else use AI or something to make your life easier.
