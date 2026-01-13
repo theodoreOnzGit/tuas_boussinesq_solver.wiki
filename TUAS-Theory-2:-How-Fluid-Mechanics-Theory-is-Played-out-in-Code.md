@@ -369,6 +369,29 @@ The syntax for obtaining pressure drop from mass flowrate is here:
 
 ## Obtaining Mass Flowrate from Pressure Drop
 
+To obtain mass flowrate from pressure drop (or pressure change), use the following:
+```rust
+    {
+        let pipe_fluid_flow = MassRate::new::<kilogram_per_second>(0.0);
+
+        // and then let's get the pressure change
+
+        let series_pipe_pressure_change = ctah_branch.
+            get_pressure_change(pipe_fluid_flow);
+
+
+        // This is how we obtain mass flowrate from pressure change
+        let mass_flow = ctah_branch.get_mass_flowrate_from_pressure_change(
+            series_pipe_pressure_change);
+        // for pressure loss, we can use this, if you already pre-defined the pressure loss
+        let mass_flow = ctah_branch.get_mass_flowrate_from_pressure_loss(
+            series_pipe_pressure_loss);
+
+
+    }
+
+```
+
 # Construction of sets of Parallel Branches
 
 ## Obtaining Pressure Drop from Mass Flowrate
