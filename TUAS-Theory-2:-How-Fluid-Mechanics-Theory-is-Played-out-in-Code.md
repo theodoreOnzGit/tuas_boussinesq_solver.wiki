@@ -184,13 +184,38 @@ This is essentially pipe 18 from CIET.
         user_specified_inner_nodes, 
         surface_roughness);
 
+let pipe_18 = insulated_component;
+
 ```
 
 ## Obtaining Pressure Drop from Mass Flowrate
 
-Now, for insulated fluid components
+Now, for insulated fluid components, you can obtain pressure drop from mass flowrate.
 
-(TBC)
+```rust 
+let pipe_fluid_flow = MassRate::new::<kilogram_per_second>(0.0);
+let pipe_pressure_drop = pipe_18.get_pressure_loss(pipe_fluid_flow);
+
+// to print out or debug in the console
+
+dbg!(&pipe_pressure_drop);
+
+```
+
+Now, of course, there are hydrostatic pressure changes too, if the pipe is angled.
+If the pipe has some pump attached to is, then there is a pressure source. 
+You can set the internal pressure source to simulate a pump, provided the pipe is mutable. 
+
+```rust
+pipe_18.set_internal_pressure_source(internal_pressure);
+```
+
+Now, if you want a sum of all these components, pressure loss, hydrostatic pressure and internal 
+pressure sources, we can get pressure change from a given mass flowrate.
+
+```rust
+pipe_18.get_pressure_change(pipe_fluid_flow);
+```
 
 ## Obtaining Mass Flowrate from Pressure Drop
 
