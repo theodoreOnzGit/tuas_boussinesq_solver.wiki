@@ -1,9 +1,9 @@
 
-# Code snippets and examples
 
-## Pipe Construction
 
-### Notes:
+# Pipe Construction
+
+## Notes:
 
 For this section, we will use code from v0.10 of TUAS from here:
 
@@ -11,20 +11,19 @@ https://github.com/theodoreOnzGit/tuas_boussinesq_solver/blob/main/src/lib/pre_b
 
 
 
-### Dimensioned Units
+## Dimensioned Units
 
-### Obtaining Pressure Drop from Mass Flowrate
+## Obtaining Pressure Drop from Mass Flowrate
 
-### Obtaining Mass Flowrate from Pressure Drop
+## Obtaining Mass Flowrate from Pressure Drop
 
-## Branch Construction
+# Branch Construction
 
-### Obtaining Pressure Drop from Mass Flowrate
+## Obtaining Pressure Drop from Mass Flowrate
+## Obtaining Mass Flowrate from Pressure Drop
 
-### Obtaining Mass Flowrate from Pressure Drop
+# Construction of sets of Parallel Branches
 
-## Construction of sets of Parallel Branches
+## Obtaining Pressure Drop from Mass Flowrate
 
-### Obtaining Pressure Drop from Mass Flowrate
-
-### Obtaining Mass Flowrate from Pressure Drop
+## Obtaining Mass Flowrate from Pressure Drop
