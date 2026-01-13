@@ -229,6 +229,95 @@ You will of course, have to determine what your pressure loss or pressure change
 
 # Branch Construction
 
+Now, for our case, we rarely deal with just one pipe. We often have branches with many pipes connected in series.
+
+For this, we consider the code here:
+
+https://github.com/theodoreOnzGit/tuas_boussinesq_solver/blob/main/src/lib/pre_built_components/ciet_isothermal_test_components/isothermal_ctah_heater_branch_test.rs
+
+Consider how this is done: 
+
+```rust
+#[test]
+pub fn ctah_branch_test(){
+
+    use crate::pre_built_components::
+        ciet_isothermal_test_components::*;
+    use crate::array_control_vol_and_fluid_component_collections::
+        fluid_component_collection::fluid_component_collection::FluidComponentCollection;
+    use uom::si::mass_rate::kilogram_per_second;
+    use crate::array_control_vol_and_fluid_component_collections::
+        fluid_component_collection::fluid_component_collection::FluidComponentCollectionMethods;
+
+    use uom::si::pressure::pascal;
+    // first let's construct the ctah branch
+    // this is pipe 6 all the way to branch 17
+    let initial_temperature = ThermodynamicTemperature::new::<degree_celsius>(21.7);
+
+    let static_mixer_41_label_6 = new_static_mixer_41_label_6(initial_temperature);
+    let pipe_6a = new_pipe_6a(initial_temperature);
+    let ctah_vertical_label_7a = new_inactive_ctah_vertical(initial_temperature);
+    let ctah_horizontal_label_7b = new_inactive_ctah_horizontal(initial_temperature);
+    let pipe_8a = new_pipe_8a(initial_temperature);
+    let static_mixer_40_label_8 = new_static_mixer_40_label_8(initial_temperature);
+    let pipe_9 = new_pipe_9(initial_temperature);
+    let pipe_10 = new_pipe_10(initial_temperature);
+    let pipe_11 = new_pipe_11(initial_temperature);
+    let pipe_12 = new_pipe_12(initial_temperature);
+    let ctah_pump = new_ctah_pump(initial_temperature);
+    let pipe_13 = new_pipe_13(initial_temperature);
+    let pipe_14 = new_pipe_14(initial_temperature);
+    let flowmeter_40_14a = new_flowmeter_40_14a(initial_temperature);
+    let pipe_15 = new_pipe_15(initial_temperature);
+    let pipe_16 = new_pipe_16(initial_temperature);
+    let branch_17 = new_branch_17(initial_temperature);
+
+    pipe_16.get_mass_flowrate_from_pressure_loss_immutable(pressure_loss);
+    pipe_16.get_mass_flowrate_from_pressure_change_immutable(pressure_change);
+
+    // now I want to add each of these to the fluid component 
+    // collection without the constant hassle of having to convert types
+
+    let mut ctah_branch = FluidComponentCollection::new_series_component_collection();
+    
+    ctah_branch.clone_and_add_component(&static_mixer_41_label_6);
+    ctah_branch.clone_and_add_component(&pipe_6a);
+    ctah_branch.clone_and_add_component(&ctah_vertical_label_7a);
+    ctah_branch.clone_and_add_component(&ctah_horizontal_label_7b);
+    ctah_branch.clone_and_add_component(&pipe_8a);
+    ctah_branch.clone_and_add_component(&static_mixer_40_label_8);
+    ctah_branch.clone_and_add_component(&pipe_9);
+    ctah_branch.clone_and_add_component(&pipe_10);
+    ctah_branch.clone_and_add_component(&pipe_11);
+    ctah_branch.clone_and_add_component(&pipe_12);
+    ctah_branch.clone_and_add_component(&ctah_pump);
+    ctah_branch.clone_and_add_component(&pipe_13);
+    ctah_branch.clone_and_add_component(&pipe_14);
+    ctah_branch.clone_and_add_component(&flowmeter_40_14a);
+    ctah_branch.clone_and_add_component(&pipe_15);
+    ctah_branch.clone_and_add_component(&pipe_16);
+    ctah_branch.clone_and_add_component(&branch_17);
+
+    // let's check the hydrostatic pressure, 0.0 kg/s fluid flow 
+    {
+        let pipe_fluid_flow = MassRate::new::<kilogram_per_second>(0.0);
+
+        // and then let's get the pressure change
+
+        let series_pipe_pressure_change = ctah_branch.
+            get_pressure_change(pipe_fluid_flow);
+        
+
+        // pressure change is around 39041 Pa
+        approx::assert_relative_eq!(
+            series_pipe_pressure_change.get::<pascal>(),
+            39041.0,
+            max_relative=0.001);
+    }
+}
+
+```
+
 ## Obtaining Pressure Drop from Mass Flowrate
 ## Obtaining Mass Flowrate from Pressure Drop
 
