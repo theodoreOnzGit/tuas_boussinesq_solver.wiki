@@ -188,7 +188,9 @@ This is essentially pipe 18 from CIET.
 
 ## Obtaining Pressure Drop from Mass Flowrate
 
+Now, for insulated fluid components
 
+(TBC)
 
 ## Obtaining Mass Flowrate from Pressure Drop
 
