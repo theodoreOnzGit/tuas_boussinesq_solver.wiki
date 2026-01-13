@@ -219,6 +219,14 @@ pipe_18.get_pressure_change(pipe_fluid_flow);
 
 ## Obtaining Mass Flowrate from Pressure Drop
 
+Now, we can also obtain mass flowrate from pressure drop or pressure change. 
+You will of course, have to determine what your pressure loss or pressure change is in dimensioned quantities.
+
+```rust
+    pipe_18.get_mass_flowrate_from_pressure_loss_immutable(pressure_loss);
+    pipe_18.get_mass_flowrate_from_pressure_change_immutable(pressure_change);
+```
+
 # Branch Construction
 
 ## Obtaining Pressure Drop from Mass Flowrate
