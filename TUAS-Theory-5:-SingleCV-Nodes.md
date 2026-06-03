@@ -69,6 +69,16 @@ A standalone `SingleCVNode` can connect to:
 
 ---
 
+## Why Array CVs Exist
+
+In principle, any 1D pipe or heat structure could be modelled by chaining together a sequence of standalone `SingleCVNode`s, each linked axially to its neighbours via `HeatTransferInteractionType`. This would give a fully general finite volume mesh of arbitrary topology.
+
+The problem is performance. Each `SingleCVNode` advances **explicitly** and independently — there is no coupling between nodes within the same timestep. For stability, the timestep must therefore satisfy the CFL condition for every link in the mesh. More critically, each node carries its own Rust struct, its own `rate_enthalpy_change_vector`, and requires its own property lookups at advance time. For a pipe discretised into 20 nodes, that is 20 separate explicit advances, 20 property evaluations, and 20 × N connection calls per timestep.
+
+The `FluidArray` and `SolidColumn` types replace this with a single implicit matrix solve over all N nodes simultaneously. The coupling between nodes is baked into the coefficient matrix, which removes the CFL constraint on axial conduction and advection within the array, and the property evaluations collapse to one bulk lookup per array per timestep for the axial conductance. The trade-off is that the array must be uniform in geometry and material — it cannot represent a pipe that changes cross-section mid-way. For the structured components in CIET and FHR loops, this is an acceptable restriction.
+
+---
+
 ## Internal Array Nodes — Implicit, No Independent Struct
 
 Within a `FluidArray` or `SolidColumn`, the internal nodes are **not** individual Rust structs. They are positions within:
