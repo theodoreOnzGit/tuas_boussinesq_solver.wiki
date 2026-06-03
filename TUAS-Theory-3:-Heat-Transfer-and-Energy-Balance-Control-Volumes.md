@@ -135,7 +135,7 @@ $\Delta t \leq \Delta x / u$, or the solution will diverge.
 $$\frac{T^{t+\Delta t} - T^t}{\Delta t} = f(T^{t+\Delta t})$$
 
 The new temperature appears on both sides of the equation, requiring 
-a system of equations $A\vec{x}=\vec{b}$ to be solved at each 
+a system of equations $$A\mathbf{x} = \mathbf{b}$$ to be solved at each 
 timestep. This is **unconditionally stable** — any timestep size 
 can be used without divergence — but requires a matrix solve, which 
 is computationally more expensive.
