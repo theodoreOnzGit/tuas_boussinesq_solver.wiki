@@ -74,6 +74,69 @@ The back and front `SingleCVNode` objects accumulate axial enthalpy flows in the
 
 ---
 
+## From Continuous to Discrete: Derivation
+
+This section shows how the continuous energy balance is transformed into the matrix system $\mathbf{M} \mathbf{T}^{t+\Delta t} = \mathbf{S}$ that the code solves each timestep.
+
+### Step 1 — The Continuous Energy Balance
+
+For a fluid pipe, the 1D energy balance in continuous form is (from Theory Page 2):
+
+$$\rho c_p A_{xs} \frac{\partial T}{\partial t} = -\dot{m} c_p \frac{\partial T}{\partial x} + \sum_j q_j P_{heated,j}$$
+
+where $\dot{m} = \rho A_{xs} u$ is the mass flowrate. For a solid structure, the advection term is absent and axial conduction replaces it:
+
+$$\rho c_p A_{xs} \frac{\partial T}{\partial t} = \lambda A_{xs} \frac{\partial^2 T}{\partial x^2} + \sum_j q_j P_{heated,j}$$
+
+### Step 2 — Integrate Over a Control Volume (Finite Volume)
+
+Each node $i$ represents a control volume of volume $V_i = \phi_i \cdot A_{xs} \cdot L_{total}$, where $\phi_i$ is its volume fraction (uniform by default: $\phi_i = 1/N$). Integrating the energy balance over this volume gives a lumped ODE for node temperature $T_i$:
+
+$$\phi_i \rho c_p V_{total} \frac{dT_i}{dt} = \underbrace{-\dot{m} [h(T_i) - h(T_{upstream})]}_{\text{net advective enthalpy flux}} + \underbrace{\sum_j H_{ij}(T_j - T_i)}_{\text{lateral heat exchange}} + \underbrace{\dot{Q}_{sources,i}}_{\text{power sources}}$$
+
+where $T_{upstream}$ is $T_{i-1}$ for forward flow or $T_{i+1}$ for reverse flow — this is the **first-order upwind scheme** applied to the advection term, which ensures numerical stability by evaluating the flux using the upstream node.
+
+For a solid node the advection term is absent, and the lateral heat exchange term includes axial neighbours:
+
+$$\phi_i \rho c_p V_{total} \frac{dT_i}{dt} = \underbrace{H_{axial}(T_{i+1} - T_i) + H_{axial}(T_{i-1} - T_i)}_{\text{axial conduction}} + \underbrace{\sum_j H_{ij}(T_j - T_i)}_{\text{lateral heat exchange}} + \underbrace{\dot{Q}_{sources,i}}_{\text{power sources}}$$
+
+### Step 3 — Apply Backward Euler in Time (Semi-Implicit)
+
+Discretise the time derivative with backward Euler over timestep $\Delta t$:
+
+$$\phi_i \rho c_p V_{total} \frac{T_i^{t+\Delta t} - T_i^t}{\Delta t} = -\dot{m} [h(T_i^?) - h(T_{upstream}^?)] + \sum_j H_{ij}(T_j^? - T_i^?) + \dot{Q}_{sources,i}$$
+
+The superscript $?$ marks where the **semi-implicit** choice is made:
+
+| Term | Choice | Reason |
+|---|---|---|
+| $T_i$ in $H_{ij} T_i$ (node itself) | $t+\Delta t$ (implicit) | Stabilises the lateral exchange |
+| $T_j$ in $H_{ij} T_j$ (lateral neighbour) | $t$ (explicit) | Neighbour's new temperature is unknown — it belongs to a different array solved independently |
+| Axial neighbours within this array | $t+\Delta t$ (implicit) | Same array, solved together in the matrix |
+| Advection enthalpies $h(T_i)$, $h(T_{upstream})$ | $t$ (explicit) | Enthalpy is nonlinear in $T$; explicit treatment avoids a nonlinear solve |
+
+Substituting these choices for a fluid bulk node $i$:
+
+$$\phi_i \rho c_p V_{total} \frac{T_i^{t+\Delta t} - T_i^t}{\Delta t} = -\dot{m} [h(T_i^t) - h(T_{upstream}^t)] + \sum_j H_{ij}(T_j^t - T_i^{t+\Delta t}) + \dot{Q}_{sources,i}$$
+
+### Step 4 — Rearrange to $\mathbf{M} \mathbf{T}^{t+\Delta t} = \mathbf{S}$
+
+Collect all terms containing $T_i^{t+\Delta t}$ on the left and all known quantities on the right:
+
+$$\underbrace{\left( \frac{\phi_i \rho c_p V_{total}}{\Delta t} + \sum_j H_{ij} \right)}_{M_{ii}} T_i^{t+\Delta t} = \underbrace{\frac{\phi_i \rho c_p V_{total}}{\Delta t} T_i^t + \sum_j H_{ij} T_j^t + \dot{Q}_{sources,i} + \dot{m}[h(T_{upstream}^t) - h(T_i^t)]}_{S_i}$$
+
+For a `SolidColumn` bulk node, the axial neighbours also appear in the matrix (implicit), adding off-diagonal entries in row $i$:
+
+$$M_{i,i} = \frac{\phi_i \rho c_p V_{total}}{\Delta t} + \sum_j H_{ij} + 2 H_{axial}$$
+
+$$M_{i,i-1} = -H_{axial}, \quad M_{i,i+1} = -H_{axial}$$
+
+For a `FluidArray`, the same off-diagonal axial conduction terms are added only when $Pe = Re \cdot Pr < 100$.
+
+This yields the full $N \times N$ system assembled node-by-node in `calculation.rs` and solved by `solve_conductance_matrix_power_vector`.
+
+---
+
 ## The Discretised Energy Balance
 
 For a node $i$ at old-timestep temperature $T_i^t$, the energy balance is:
