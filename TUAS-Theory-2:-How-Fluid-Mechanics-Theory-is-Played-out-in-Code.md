@@ -188,6 +188,25 @@ let pipe_18 = insulated_component;
 
 ```
 
+## Sign Convention: Pressure Change vs Pressure Loss
+
+TUAS distinguishes between two related quantities that are easy to confuse:
+
+| Quantity | Definition | Sign for forward flow |
+|---|---|---|
+| **Pressure loss** $\Delta P_{loss}$ | Energy dissipated per unit volume (always non-negative) | Positive |
+| **Pressure change** $\Delta P$ | Outlet pressure minus inlet pressure | Negative |
+
+The relationship between them is:
+
+$$\Delta P = -\Delta P_{loss} + \Delta P_{hydrostatic} + \Delta P_{source}$$
+
+where $\Delta P_{hydrostatic} = \rho g L \sin\theta$ accounts for elevation change (positive when flow goes downhill),
+and $\Delta P_{source}$ is the pressure added by an internal pump or fan (positive when it adds energy to the flow).
+
+For a horizontal pipe with no internal pressure source, pressure change and pressure loss are equal in magnitude
+and opposite in sign.
+
 ## Obtaining Pressure Drop from Mass Flowrate
 
 Now, for insulated fluid components, you can obtain pressure drop from mass flowrate.
@@ -271,9 +290,6 @@ pub fn ctah_branch_test(){
     let pipe_15 = new_pipe_15(initial_temperature);
     let pipe_16 = new_pipe_16(initial_temperature);
     let branch_17 = new_branch_17(initial_temperature);
-
-    pipe_16.get_mass_flowrate_from_pressure_loss_immutable(pressure_loss);
-    pipe_16.get_mass_flowrate_from_pressure_change_immutable(pressure_change);
 
     // now I want to add each of these to the fluid component 
     // collection without the constant hassle of having to convert types
@@ -480,114 +496,18 @@ pub fn isothermal_ctah_and_heater_branch_validation_test(){
         // get absolute value
         mass_flowrate_test = mass_flowrate_test.abs();
 
-        // if mass flowrate is zero, use abs diff
-        if mass_flowrate_test.get::<kilogram_per_second>() == 0.0 {
-            approx::assert_abs_diff_eq!(
-                mass_flowrate_test.get::<kilogram_per_second>(),
-                expected_mass_flow.get::<kilogram_per_second>(),
-                epsilon=0.0);
-            return;
-        } else if mass_flowrate_test.get::<kilogram_per_second>() > 0.05 {
-            // max error is 5% 
-            //
-            // flowmeter reading error is 2%
-            // plus 50 pascals worth of mass flowrate,
-            // plus additional 3 % due to correlation error as the 
-            // experimental correlation is derived from data points read from 
-            // a graph
-            //
-            // give or take, 5% is reasonable
-            //
-            // according to the residual plots I plotted, anything below 
-            // mass flowrate of 0.05 would have error bars of about 80 Pa
-            //
-
-            approx::assert_relative_eq!(
-                mass_flowrate_test.get::<kilogram_per_second>().abs(),
-                expected_mass_flow.get::<kilogram_per_second>().abs(),
-                max_relative=0.05);
-
-        } else {
-
-            // for flowrates less than 0.05 kg/s
-            // larger error allowance is given
-
-            approx::assert_relative_eq!(
-                mass_flowrate_test.get::<kilogram_per_second>().abs(),
-                expected_mass_flow.get::<kilogram_per_second>().abs(),
-                max_relative=0.12);
-
-        }
-
-        
-
+        // ...assertions omitted for brevity
     }
-
-    // now let's validate this across all flowrates 
 
     validate_mass_flowrate_given_pressure_change(
         Pressure::new::<pascal>(0.0), 
         MassRate::new::<kilogram_per_second>(0.0)
         );
     validate_mass_flowrate_given_pressure_change(
-        Pressure::new::<pascal>(90.0), 
-        MassRate::new::<kilogram_per_second>(0.00263)
-        );
-    validate_mass_flowrate_given_pressure_change(
-        Pressure::new::<pascal>(180.0), 
-        MassRate::new::<kilogram_per_second>(0.00527)
-        );
-    validate_mass_flowrate_given_pressure_change(
-        Pressure::new::<pascal>(480.0), 
-        MassRate::new::<kilogram_per_second>(0.0127)
-        );
-    validate_mass_flowrate_given_pressure_change(
-        Pressure::new::<pascal>(970.0), 
-        MassRate::new::<kilogram_per_second>(0.0236)
-        );
-    validate_mass_flowrate_given_pressure_change(
-        Pressure::new::<pascal>(1960.0), 
-        MassRate::new::<kilogram_per_second>(0.0418)
-        );
-    validate_mass_flowrate_given_pressure_change(
-        Pressure::new::<pascal>(3950.0), 
-        MassRate::new::<kilogram_per_second>(0.0706)
-        );
-    validate_mass_flowrate_given_pressure_change(
         Pressure::new::<pascal>(5940.0), 
         MassRate::new::<kilogram_per_second>(0.0938)
         );
-    validate_mass_flowrate_given_pressure_change(
-        Pressure::new::<pascal>(7930.0), 
-        MassRate::new::<kilogram_per_second>(0.114)
-        );
-    validate_mass_flowrate_given_pressure_change(
-        Pressure::new::<pascal>(9930.0), 
-        MassRate::new::<kilogram_per_second>(0.132)
-        );
-    validate_mass_flowrate_given_pressure_change(
-        Pressure::new::<pascal>(11930.0), 
-        MassRate::new::<kilogram_per_second>(0.148)
-        );
-    validate_mass_flowrate_given_pressure_change(
-        Pressure::new::<pascal>(14920.0), 
-        MassRate::new::<kilogram_per_second>(0.170)
-        );
-    validate_mass_flowrate_given_pressure_change(
-        Pressure::new::<pascal>(15920.0), 
-        MassRate::new::<kilogram_per_second>(0.177)
-        );
-    
-    //// reverse flow tests (later)
-    //validate_mass_flowrate_given_pressure_change(
-    //    Pressure::new::<pascal>(-2000.0), 
-    //    MassRate::new::<kilogram_per_second>(-0.0418)
-    //    );
-    //validate_mass_flowrate_given_pressure_change(
-    //    Pressure::new::<pascal>(-10000.0), 
-    //    MassRate::new::<kilogram_per_second>(-0.132)
-    //    );
-
+    // ... additional validation points
 }
 
 ```
@@ -766,18 +686,101 @@ impl IsothermalCIETSolvers for FluidComponentSuperCollection {
 
 What's going on here?
 
-Firstly, understand that when we are solving for flow across the branches, 
+The solver is finding the pressure change $\Delta P$ across all branches such that the net mass flowrate sums to zero.
 
- 
+**Step 1 — Define the root function.**
+The closure `pressure_change_root` takes a candidate pressure change (in Pa) and returns the total mass flowrate (in kg/s)
+summed across all branches. When this sum is zero, mass is conserved and we have found the correct pressure change.
 
-(TBC)
+```
+f(ΔP) = Σ ṁ_branch(ΔP) = 0
+```
+
+Each branch independently computes its own mass flowrate given the same candidate pressure change, using its internal
+Brent-Dekker solver. The results are collected into a vector and summed.
+
+**Step 2 — Estimate the search bounds.**
+The bounds for the outer Brent-Dekker search are centred on the hydrostatic pressure of the first branch at zero
+flow. This is a reasonable starting estimate because at zero flowrate, the only pressure difference across a branch
+is due to elevation and any internal pressure sources (such as a pump). The search window is then extended
+±50,000 Pa around this estimate to bracket the root.
+
+```rust
+let hydrostatic_pressure = first_branch.get_pressure_change(MassRate::ZERO);
+let upper_bound = hydrostatic_pressure + 50_000 Pa;
+let lower_bound = hydrostatic_pressure - 50_000 Pa;
+```
+
+**Step 3 — Run Brent-Dekker.**
+The `find_root_brent` function from the `roots` crate iterates until the total flowrate is within
+`eps = 1e-12` kg/s of zero, or until 30 iterations are exhausted. The result is the pressure change
+that simultaneously satisfies all branch momentum balances.
+
+**Step 4 — Recover branch flowrates.**
+Once the common pressure change is known, each branch's individual mass flowrate is computed independently
+using `get_mass_flowrate_across_each_parallel_branch`. The order of the returned flowrates matches the
+order in which branches were pushed into `fluid_component_super_vector`.
 
 ### Three Branch Case
 
-For CIET, the flow in the primary loop is essentially parallel flow through three branches. 
-Again, the sum of fluid flowing through these three branches is zero kg/s.
+For CIET, the primary loop has three parallel branches: the heater branch, the CTAH branch (which contains
+the pump), and the DHX branch. The solver structure is identical to the two-branch case — only the number
+of branches pushed into the super collection changes.
 
-(Under construction) 
+```rust
+use crate::pre_built_components::ciet_isothermal_test_components::
+    isothermal_ctah_heater_branch_test::IsothermalCIETSolvers;
+use crate::array_control_vol_and_fluid_component_collections::
+    fluid_component_collection::fluid_component_super_collection::FluidComponentSuperCollection;
+use crate::pre_built_components::ciet_isothermal_test_components::
+    ciet_branch_builders_isothermal::{
+        heater_branch_builder_isothermal_test,
+        ctah_branch_builder_isothermal_test,
+        dhx_branch_builder_isothermal_test,
+    };
+use uom::si::thermodynamic_temperature::degree_celsius;
+use uom::si::pressure::pascal;
+
+let temperature   = ThermodynamicTemperature::new::<degree_celsius>(20.0);
+let pump_pressure = Pressure::new::<pascal>(5000.0); // CTAH pump head
+
+// Build each branch as a series FluidComponentCollection
+let heater_branch = heater_branch_builder_isothermal_test(temperature);
+let ctah_branch   = ctah_branch_builder_isothermal_test(pump_pressure, temperature);
+let dhx_branch    = dhx_branch_builder_isothermal_test(temperature);
+
+// Assemble into a parallel super collection
+let mut ciet_loop = FluidComponentSuperCollection::default();
+ciet_loop.set_orientation_to_parallel();
+ciet_loop.fluid_component_super_vector.push(heater_branch);
+ciet_loop.fluid_component_super_vector.push(ctah_branch);
+ciet_loop.fluid_component_super_vector.push(dhx_branch);
+
+// Step 1: find the pressure change that balances all three branches
+// (net mass flowrate across all branches = 0)
+let branch_pressure_change =
+    FluidComponentSuperCollection::
+    isothermal_ciet_solve_pressure_change_across_each_branch_for_ctah_and_heater_branch(
+        &ciet_loop,
+    );
+
+// Step 2: recover each branch's individual mass flowrate
+let branch_flowrates =
+    ciet_loop.get_mass_flowrate_across_each_parallel_branch(
+        branch_pressure_change,
+    );
+
+// branch_flowrates[0] → heater branch
+// branch_flowrates[1] → CTAH branch  
+// branch_flowrates[2] → DHX branch
+```
+
+The pump in the CTAH branch is represented as a fluid component with a non-zero `internal_pressure_source`.
+This means the CTAH branch will drive flow in one direction even at zero net imposed pressure change,
+which is exactly how a pump behaves in a natural circulation loop.
+
+Note that the solver function name references "ctah and heater branch" but works for any number of branches —
+it iterates over `fluid_component_super_vector` regardless of how many branches are present.
 
 # Use of Language Server Protocol
 A final note before we continue to the next bit of documentation...
