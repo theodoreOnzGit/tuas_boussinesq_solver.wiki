@@ -94,13 +94,10 @@ TUAS uses a **first-order upwind finite volume scheme** for spatial
 discretisation. For a control volume at position $x$, the discretised 
 energy balance is:
 
-$$\rho c_p(T^t_x) A_{xs}$$
-
-$$ \Delta x 
+$$\rho c_p(T^t_x) A_{xs}\Delta x 
 \frac{T^{t+\Delta t}_x - T^t_x}{\Delta t} = 
 -\rho c_p(T^t_x) A_{xs} u 
-\left(T^{t+\Delta t}_x - T^{t+\Delta t}_{x-\Delta x}\right) 
-+ \sum_j q^t_j A_j$$
+\left(T^{t+\Delta t}_x - T^{t+\Delta t}_{x-\Delta x}\right)+\sum_j q^t_j A_j$$
 
 The upwind scheme evaluates the advection term using the upstream 
 control volume — $T_{x-\Delta x}$ when flow is in the positive 
