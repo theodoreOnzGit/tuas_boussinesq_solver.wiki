@@ -94,7 +94,9 @@ TUAS uses a **first-order upwind finite volume scheme** for spatial
 discretisation. For a control volume at position $x$, the discretised 
 energy balance is:
 
-$$\rho c_p(T^t_x) A_{xs} \Delta x 
+$$\rho c_p(T^t_x) A_{xs}$$
+
+$$ \Delta x 
 \frac{T^{t+\Delta t}_x - T^t_x}{\Delta t} = 
 -\rho c_p(T^t_x) A_{xs} u 
 \left(T^{t+\Delta t}_x - T^{t+\Delta t}_{x-\Delta x}\right) 
