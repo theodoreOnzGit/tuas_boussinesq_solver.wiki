@@ -119,7 +119,9 @@ These components are the foundation of the verification and validation work for 
 | CIET natural circulation components | `ciet_steady_state_natural_circulation_test_components` | Full DRACS and primary loop components for nat-circ V&V |
 | Three-branch CIET + DRACS | `ciet_three_branch_plus_dracs` | Complete three-branch CIET loop solver used in the educational simulator |
 
-The UW Madison FLiBe natural circulation loop components (`uw_madison_flibe_loop_components`) follow the same pattern for a separate experimental facility.
+
+I also planned to have 
+the UW Madison FLiBe natural circulation loop components (`uw_madison_flibe_loop_components`) which follow the same pattern for a separate experimental facility. However, this is not done yet because FLiBe modelling with radiation is quite tedious and left for future work. 
 
 ---
 
