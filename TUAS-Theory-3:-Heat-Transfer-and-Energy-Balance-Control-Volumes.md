@@ -142,23 +142,32 @@ is computationally more expensive.
 
 ### Semi-Implicit Scheme in TUAS
 
-TUAS uses a **semi-implicit** approach:
+TUAS uses a **semi-implicit** approach, which can be summarised as:
 
-- The **axial coupling** between adjacent control volumes in the 
-  same pipe is treated **explicitly** — temperatures from the 
-  previous timestep are used. This avoids large matrix constructions 
-  along the pipe axis.
-- The **lateral coupling** between the fluid and the pipe wall 
-  (conjugate heat transfer) is treated **implicitly** — wall 
-  temperatures at the next timestep appear in the equation. This 
-  handles the stiff heat transfer between fluid and solid without 
-  requiring very small timesteps.
+- **Within a fluid array (axial nodes)**: fully **implicit** — the 
+  temperature array $T^{t+\Delta t}$ is solved simultaneously across 
+  all nodes within the array by constructing and solving a coefficient 
+  matrix $A\mathbf{x} = \mathbf{b}$. This is why the coefficient 
+  matrix and power source vector are built node-by-node in the code 
+  before calling `solve_conductance_matrix_power_vector`.
 
-This hybrid approach balances computational efficiency with 
-numerical stability, allowing real-time simulation at timesteps of 
-~0.1s for CIET-like systems.
+- **Lateral connections to other arrays** (e.g. fluid-to-wall, 
+  wall-to-insulation): **explicit** — the temperatures of laterally 
+  connected arrays are taken from the previous timestep $t$. These 
+  appear as known quantities in the power source vector rather than 
+  unknowns in the coefficient matrix.
 
-# Conduction Heat Transfer
+- **Axial connections to other arrays** (e.g. the back and front 
+  single CVs connecting this array to adjacent components): also 
+  **explicit** — enthalpy flows from adjacent arrays use temperatures 
+  from the previous timestep.
+
+In short: implicit within an array, explicit across array boundaries. 
+This means each array can be solved independently at each timestep, 
+which is what enables operator splitting and parallel computation 
+across multiple threads. The trade-off is that coupling errors 
+accumulate at array boundaries, but these have been shown to remain 
+within acceptable bounds for CIET-like systems at timesteps of ~0.1s.# Conduction Heat Transfer
 
 For solid components such as pipe walls, the energy balance has no 
 advection term. Only axial conduction and lateral heat exchange 
