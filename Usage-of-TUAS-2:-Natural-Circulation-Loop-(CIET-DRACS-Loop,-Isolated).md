@@ -2,11 +2,11 @@
 
 ## Background
 
-This page walks through the TUAS simulation of the isolated DRACS (Direct Reactor Auxiliary Cooling System) natural circulation loop in CIET (Compact Integral Effects Test). This is one of the validation cases from the TUAS paper:
+This page walks through the TUAS simulation of the isolated DRACS (Direct Reactor Auxiliary Cooling System) natural circulation loop in CIET (Compact Integral Effects Test). This is one of the code-to-code verification cases from the TUAS paper:
 
 > Ong, T. K. C., Xiao, S., & Peterson, P. F. (2025). An Open-Source Thermo-hydraulic Uniphase Advection and Convection Solver for Salt Flows (TUAS). *International Journal of Advanced Nuclear Reactor Design and Technology*, 6, 281–301. https://doi.org/10.1016/j.jandt.2025.03.006
 
-The simulated flowrates are compared against SAM code predictions from:
+The simulated flowrates are compared against SAM code predictions in a code-to-code verification exercise. The SAM results are taken from:
 
 > Zou, L., Hu, G., O'Grady, D., & Hu, R. (2021). Code validation of SAM using natural-circulation experimental data from the CIET facility. *Nuclear Engineering and Design*, 377, 111144.
 
@@ -20,18 +20,21 @@ The test code is in:
 The DRACS loop is a **passive decay heat removal** circuit. It circulates Therminol VP-1 by natural convection alone — there is no pump. Hot fluid rises through the DHX (decay heat exchanger), where heat enters the loop from the primary side. The fluid then travels through the hot leg pipes (30–34) to the TCHX (tube-and-shell heat exchanger cooler), where heat is removed to ambient air. The cooled, denser fluid falls through the cold leg pipes (35–39) back to the DHX.
 
 ```
-         [pipe 34] ──────────────────────── [TCHX 35a, 35b]
-            │  hot leg (rising)               │  cold leg (falling)
-            │                                 │
-         [pipes 31a-33]                [pipes 36-39, flowmeter]
-            │                                 │
-         [DHX tube side 30]  ◄── HEAT ────────┘
-            │
-         [pipes 30a, 30b]
-            └────────────────────────────────►
+  [pipes 36-39, flowmeter]        [pipes 31a-33, static mixer]
+          │                                    │
+          │  cold leg (fluid falls)   hot leg  │  (fluid rises)
+          │                                    │
+  [TCHX 35a, 35b] ──────────────────── [pipe 34]
+          │                                    │
+          ↓                                    ↑
+  [static mixer 36]                    [pipe 31a]
+          │                                    │
+          └──────── [DHX tube side 30] ─────────┘
+                             ↑
+                           HEAT
 ```
 
-Flow direction is counter-clockwise as drawn. Heat input at the DHX drives buoyancy — the temperature difference between the hot and cold legs creates the density gradient that sustains the circulation.
+Flow direction is clockwise as drawn — cold fluid falls on the left, hot fluid rises on the right. Heat input at the DHX drives buoyancy — the temperature difference between the hot and cold legs creates the density gradient that sustains the circulation.
 
 ---
 
@@ -182,7 +185,7 @@ This PID approach mimics how a real TCHX would be operated — the air-side blow
 
 ---
 
-## Validation Against SAM
+## Code-to-Code Verification Against SAM
 
 The simulation runs for **3800 seconds** with a timestep of **0.5 s**. Steady state is confirmed by comparing the flowrate at 3800 s to the value at 4000 s (which was pre-recorded) — they must agree to within 0.44%, the maximum error between SAM and its analytical solution.
 
