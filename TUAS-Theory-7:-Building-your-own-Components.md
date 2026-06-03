@@ -2,7 +2,7 @@
 
 ## HeatTransferEntities Can Model Anything
 
-With `HeatTransferEntity` and `HeatTransferInteractionType`, TUAS gives you complete freedom to construct any thermal-hydraulic system from first principles. A pipe is a `FluidArray` linked laterally to a `SolidColumn` (the pipe wall), which is linked to a constant-temperature ambient BC. A shell-and-tube heat exchanger is a tube-side `FluidArray` linked to a shell-side `FluidArray` through a wall `SolidColumn` and a convection resistance. In principle, an entire reactor core can be built this way — solid arrays representing fuel rods, fluid arrays representing coolant channels, all laterally coupled node-by-node.
+With `HeatTransferEntity` and `HeatTransferInteractionType`, TUAS gives you complete freedom to construct any thermal-hydraulic system from first principles (so long as it is single phase as the name implies). A pipe is a `FluidArray` linked laterally to a `SolidColumn` (the pipe wall), which is linked to a constant-temperature ambient BC. A shell-and-tube heat exchanger is a tube-side `FluidArray` linked to a shell-side `FluidArray` through a wall `SolidColumn` and a convection resistance. In principle, an entire reactor core can be built this way — solid arrays representing fuel rods, fluid arrays representing coolant channels, all laterally coupled node-by-node.
 
 ---
 
