@@ -1,33 +1,19 @@
-# HeatTransferEntity and Connecting the Mesh
+# Boundary Conditions, HeatTransferEntity, and Connecting the Mesh
 
-## The Problem: Many Types, Many Connections
+## Boundary Conditions in Thermal Engineering
 
-A thermal-hydraulics mesh in TUAS can contain several different kinds of control volume:
+In any thermal analysis, a boundary condition defines what happens at the edge of your system — where you stop modelling and instead prescribe a known physical constraint. Engineers familiar with heat transfer textbooks or tools like ANSYS or COMSOL will recognise the three standard types:
 
-- `SingleCVNode` — a standalone lumped node
-- `FluidArray` — a 1D fluid pipe array
-- `SolidColumn` — a 1D solid structure array
+**Constant temperature (Dirichlet BC)**
+The boundary is held at a fixed temperature, regardless of the heat flow required to maintain it. In practice this represents a large thermal reservoir — an ambient environment, a coolant stream with negligible temperature rise, or a thermostat-controlled surface. For example, the CIET TCHX (tube-and-shell heat exchanger cooler) is modelled with an air-side boundary condition at ambient temperature.
 
-Each of these can also connect to several kinds of boundary condition. Without a unifying abstraction, connecting any two entities would require the user to know the concrete type of both ends and call the right low-level function — a combinatorial problem that grows with each new CV or BC type added.
+**Constant heat flux (Neumann BC)**
+A fixed rate of heat per unit area is imposed on a surface. This is typical of electrically heated surfaces or surfaces with a known radiative flux. The total power delivered depends on the surface area over which the flux is applied.
 
-To solve this, TUAS introduces two enums:
+**Constant heat addition**
+A fixed total power (W) is delivered to the control volume, independent of area. This is the natural way to specify an electrical heater — the heater delivers a known wattage, and the surface temperature adjusts accordingly. Setting heat addition to zero gives an **adiabatic** boundary condition.
 
-- **`HeatTransferEntity`** — a single type that can hold *any* control volume or boundary condition
-- **`HeatTransferInteractionType`** — a single type that describes *how* any two entities interact
-
-With these, every connection in the mesh is expressed as:
-
-```rust
-entity_1.link_to_front(&mut entity_2, interaction)?;
-```
-
-regardless of what concrete types are inside.
-
----
-
-## Boundary Conditions — `BCType`
-
-`BCType` is defined in `src/lib/boundary_conditions/mod.rs` and represents the three supported boundary condition types:
+In TUAS, these three types are represented by the `BCType` enum:
 
 ```rust
 pub enum BCType {
@@ -37,25 +23,34 @@ pub enum BCType {
 }
 ```
 
-| Variant | Physical meaning | Typical use |
-|---|---|---|
-| `UserSpecifiedTemperature` | Fixed temperature sink/source | Ambient temperature, coolant inlet |
-| `UserSpecifiedHeatFlux` | Fixed heat flux (W/m²) over a specified area | Surface heating |
-| `UserSpecifiedHeatAddition` | Fixed total power (W) | Heater power, adiabatic end (`Power::zero()`) |
-
-Convenience constructors are available on `HeatTransferEntity` directly:
+Convenience constructors are available on `HeatTransferEntity` (see below):
 
 ```rust
-let ambient = HeatTransferEntity::new_const_temperature_bc(T_ambient);
-let heater  = HeatTransferEntity::new_const_heat_addition(Power::new::<watt>(1000.0));
+let ambient   = HeatTransferEntity::new_const_temperature_bc(T_ambient);
+let heater    = HeatTransferEntity::new_const_heat_addition(Power::new::<watt>(1000.0));
 let adiabatic = HeatTransferEntity::new_adiabatic_bc();
+let flux_bc   = HeatTransferEntity::new_const_heat_flux_bc(heat_flux);
 ```
 
 ---
 
-## Control Volumes — `CVType`
+## The Coding Problem: Many Types, Many Connections
 
-`CVType` is defined in `src/lib/pre_built_components/heat_transfer_entities/cv_types.rs` and wraps the three concrete CV types:
+Once you have boundary conditions defined, you need to connect them to control volumes. In TUAS a mesh can contain three kinds of control volume — `SingleCVNode`, `FluidArray`, and `SolidColumn` — each of which stores state differently and accumulates heat inputs differently.
+
+Without a unifying abstraction, connecting any two entities requires knowing the concrete type of both ends. A `SingleCVNode` connected to a constant-temperature BC needs a different function call than a `FluidArray` connected to the same BC. A `SolidColumn` connecting axially to a `FluidArray` needs yet another. As the number of CV types grows, the number of combinations grows with it — 3 CV types × 3 BC types × 3 CV types = a large matrix of bespoke connection functions the user would have to navigate.
+
+In addition, different heat transfer mechanisms (conduction, convection, advection, radiation) each require different geometric and material inputs. The user would have to know not just which function to call, but what arguments to pass for each combination.
+
+---
+
+## The Solution: `HeatTransferEntity` and `HeatTransferInteractionType`
+
+TUAS solves both problems with two enums.
+
+### `CVType` and `HeatTransferEntity`
+
+`CVType` wraps the three concrete CV types:
 
 ```rust
 pub enum CVType {
@@ -65,17 +60,7 @@ pub enum CVType {
 }
 ```
 
-`From` implementations exist for all three inner types, so any CV can be converted to a `CVType` (and therefore a `HeatTransferEntity`) without ceremony:
-
-```rust
-let hte: HeatTransferEntity = fluid_array.into();
-```
-
----
-
-## The Unified Wrapper — `HeatTransferEntity`
-
-`HeatTransferEntity` wraps both of the above:
+`HeatTransferEntity` then wraps both `CVType` and `BCType` into a single unified type:
 
 ```rust
 pub enum HeatTransferEntity {
@@ -84,15 +69,17 @@ pub enum HeatTransferEntity {
 }
 ```
 
-This is what the user holds and passes around at the component level. Rather than tracking whether a neighbour is a `FluidArray` or a `SingleCVNode` or a temperature BC, every connection point in the system is a `HeatTransferEntity`.
+`From` implementations exist for all inner types, so any CV or BC can be wrapped without ceremony:
 
----
+```rust
+let hte: HeatTransferEntity = fluid_array.into();
+```
 
-## Specifying Interactions — `HeatTransferInteractionType`
+This is what the user holds and passes around. Rather than tracking whether a neighbour is a `FluidArray` or a `SingleCVNode` or a temperature BC, every connection point in the system is a `HeatTransferEntity`.
 
-`HeatTransferInteractionType` is defined in `src/lib/heat_transfer_correlations/heat_transfer_interactions/heat_transfer_interaction_enums.rs`. It is an enum of every supported heat transfer mode, designed so that the user can select the appropriate variant from their editor's autocomplete (LSP) rather than searching for the right function name.
+### `HeatTransferInteractionType`
 
-The key variants are:
+`HeatTransferInteractionType` is an enum of every supported heat transfer mode. It is designed so that the user can browse and select the appropriate variant from their editor's autocomplete (LSP) rather than searching for the right function name. The key variants are:
 
 | Variant | Use case |
 |---|---|
@@ -110,51 +97,22 @@ The key variants are:
 | `Advection(DataAdvection)` | Enthalpy advection with a specified mass flowrate |
 | `SimpleRadiation(Area)` | Radiation exchange linearised as a conductance |
 
-For advection, `DataAdvection` carries the mass flowrate and the densities of both entities, used to compute the enthalpy flux. A convenience constructor is available:
+### Connecting Entities — `link_to_front`
 
-```rust
-let advection = DataAdvection::new_from_temperature_and_liquid_material(
-    mass_flowrate,
-    LiquidMaterial::TherminolVP1,
-    temperature_entity_1,
-    temperature_entity_2,
-).into(); // Into<HeatTransferInteractionType>
-```
-
----
-
-## Connecting Entities — `link_heat_transfer_entity`
-
-The connection call is:
+With both types defined, every connection in the mesh is a single call:
 
 ```rust
 entity_1.link_to_front(&mut entity_2, interaction)?;
-// or equivalently:
-link_heat_transfer_entity(&mut entity_1, &mut entity_2, interaction)?;
 ```
 
-Internally, `link_heat_transfer_entity` (in `preprocessing/mod.rs`) pattern-matches on the pair of entity types and dispatches to the appropriate low-level calculation:
+Internally, `link_heat_transfer_entity` pattern-matches on the pair of entity types and dispatches to the appropriate low-level calculation:
 
 ```
-(ControlVolume, ControlVolume) → calculate_control_volume_serial
-(BoundaryCondition, ControlVolume) → attach_bc_to_cv_back
-(ControlVolume, BoundaryCondition) → attach_bc_to_cv_front
+(ControlVolume, ControlVolume)       → calculate_control_volume_serial (9-way CV×CV dispatch)
+(BoundaryCondition, ControlVolume)   → attach_bc_to_cv_back
+(ControlVolume, BoundaryCondition)   → attach_bc_to_cv_front
 (BoundaryCondition, BoundaryCondition) → Err (not implemented)
 ```
-
-The `calculate_control_volume_serial` function then performs a further 9-way dispatch over all `CVType` × `CVType` combinations:
-
-| entity_1 | entity_2 | Dispatches to |
-|---|---|---|
-| `SingleCV` | `SingleCV` | `calculate_between_two_singular_cv_nodes` |
-| `SingleCV` | `FluidArrayCV` | `link_single_cv_to_lower_side` on the array |
-| `SingleCV` | `SolidArrayCV` | `link_single_cv_to_lower_side` on the array |
-| `FluidArrayCV` | `SingleCV` | `link_single_cv_to_higher_side` on the array |
-| `SolidArrayCV` | `SingleCV` | `link_single_cv_to_higher_side` on the array |
-| `FluidArrayCV` | `FluidArrayCV` | `link_fluid_array_to_the_front_of_this_fluid_array` |
-| `FluidArrayCV` | `SolidArrayCV` | `link_solid_column_to_the_front_of_this_fluid_array` |
-| `SolidArrayCV` | `FluidArrayCV` | `link_fluid_array_to_the_front_of_this_solid_column` |
-| `SolidArrayCV` | `SolidArrayCV` | `link_solid_column_to_the_front_of_this_solid_column` |
 
 The result is that every connection pushes a computed heat transfer rate into the relevant `rate_enthalpy_change_vector` (for `SingleCVNode` endpoints) or into the lateral/axial connection vectors of the arrays — without the user needing to know which underlying type they are connecting.
 
@@ -166,17 +124,17 @@ The result is that every connection pushes a computed heat transfer rate into th
 use tuas_boussinesq_solver::prelude::beta_testing::*;
 
 // Construct entities
-let mut fluid: HeatTransferEntity = FluidArray::new_cylinder(...).into();
-let mut wall:  HeatTransferEntity = SolidColumn::new_cylindrical_shell(...).into();
-let mut ambient = HeatTransferEntity::new_const_temperature_bc(T_ambient);
+let mut fluid:   HeatTransferEntity = FluidArray::new_cylinder(...).into();
+let mut wall:    HeatTransferEntity = SolidColumn::new_cylindrical_shell(...).into();
+let mut ambient: HeatTransferEntity = HeatTransferEntity::new_const_temperature_bc(T_ambient);
 
-// Connection phase — link fluid to wall (inner convection)
+// Connection phase — link fluid to wall (inner convection + conduction)
 fluid.link_to_front(
     &mut wall,
     HeatTransferInteractionType::CylindricalConductionConvectionLiquidInside(...)
 )?;
 
-// Link wall to ambient (outer convection to BC)
+// Link wall to ambient BC (outer convection)
 wall.link_to_front(
     &mut ambient,
     HeatTransferInteractionType::UserSpecifiedConvectionResistance(
@@ -202,5 +160,5 @@ HeatTransferEntity::advance_timestep_mut_self(&mut wall, dt)?;
 | `BCType` | Three boundary condition variants (temperature, heat flux, heat addition) |
 | `CVType` | Wraps `SingleCVNode`, `FluidArray`, `SolidColumn` |
 | `HeatTransferEntity` | Unified wrapper over `CVType` and `BCType` — the type the user holds |
-| `HeatTransferInteractionType` | LSP-selectable enum of every heat transfer mode |
+| `HeatTransferInteractionType` | LSP-selectable enum of every supported heat transfer mode |
 | `link_to_front` / `link_heat_transfer_entity` | Dispatches on entity type pair → calls the right low-level connection function |
