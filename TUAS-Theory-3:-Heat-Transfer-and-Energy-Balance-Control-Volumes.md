@@ -48,12 +48,15 @@ which can be parallelised onto separate computing threads. The
 trade-off is a small splitting error, but this has been shown to 
 remain within acceptable bounds for CIET-like systems.
 
-Schematically:
+Schematically, at each timestep:
 
-Timestep t:
-[Thread 1] Solve momentum balance → ṁ^(t+Δt)  (using ρ, μ from time t)
-[Thread 2] Solve energy balance   → T^(t+Δt)   (using ṁ from time t)
-Combine → new state at t+Δt
+| Thread | Task | Inputs from time $t$ | Output |
+|---|---|---|---|
+| Thread 1 | Solve momentum balance | $\rho$, $\mu$ | $\dot{m}^{t+\Delta t}$ |
+| Thread 2 | Solve energy balance | $\dot{m}$ | $T^{t+\Delta t}$ |
+
+Both threads run concurrently. Their outputs are then combined to 
+form the complete system state at $t + \Delta t$.
 
 # The 1D Energy Balance
 
