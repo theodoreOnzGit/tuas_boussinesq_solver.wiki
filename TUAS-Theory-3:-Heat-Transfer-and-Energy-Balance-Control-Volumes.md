@@ -164,11 +164,7 @@ For solid components such as pipe walls, the energy balance has no
 advection term. Only axial conduction and lateral heat exchange 
 with adjacent materials remain:
 
-$$\rho c_p A_{xs} \Delta x 
-\frac{T^{t+\Delta t} - T^t}{\Delta t} = 
--\frac{\lambda A_{xs}}{\Delta x}
-\left(T^{t+\Delta t} - T^{t+\Delta t}_{neighbour}\right) 
-+ \dot{Q}_{lateral}$$
+$$\rho c_p A_{xs} \Delta x \frac{T^{t+\Delta t} - T^t}{\Delta t} = -\frac{\lambda A_{xs}}{\Delta x}\left(T^{t+\Delta t} - T^{t+\Delta t}_{neighbour}\right) + \dot{Q}_{lateral}$$
 
 where $\lambda$ is the thermal conductivity of the solid (W/m·K).
 
@@ -190,8 +186,7 @@ The convective heat transfer coefficient is computed from a Nusselt
 number correlation. In TUAS, the **Gnielinski correlation** is used 
 for internal pipe flow:
 
-$$Nu = \frac{(f/8)(Re - 1000)Pr}
-{1 + 12.7\sqrt{f/8}(Pr^{2/3} - 1)}$$
+$$Nu = \frac{(f/8)(Re - 1000)Pr}{1 + 12.7\sqrt{f/8}(Pr^{2/3} - 1)}$$
 
 valid for $0.5 \leq Pr \leq 2000$ and $3000 \leq Re \leq 5 \times 10^6$.
 
@@ -204,9 +199,7 @@ empirical correlations can be provided. In the V&V study for TUAS,
 the Du et al. (2018) correlation for the HITEC salt shell-and-tube 
 heat exchanger was used:
 
-$$Nu_{shell} = 0.04318 (Re^{0.7797}_f - 280) Pr^{0.4}_f 
-\left(1 + \left(\frac{D_e}{l}\right)^{2/3}\right)
-\left(\frac{Pr_f}{Pr_{wall}}\right)^{0.25}$$
+$$Nu_{shell} = 0.04318 (Re^{0.7797}_f - 280) Pr^{0.4}_f \left(1 + \left(\frac{D_e}{l}\right)^{2/3}\right)\left(\frac{Pr_f}{Pr_{wall}}\right)^{0.25}$$
 
 # Thermal Conductance — Connecting Fluid and Solid
 
@@ -235,5 +228,8 @@ MacNamara and Strang (2016), and the Gnielinski correlation is from
 Gnielinski (2013). The Du et al. (2018) correlation was used for 
 STHE validation.
 
-Many thanks again to Prof Per Peterson, Prof Raluca Scarlat and 
-Prof Guanyu Su for their guidance in developing these methods.
+Many thanks to Prof Per Peterson, Prof Raluca Scarlat, and Prof 
+Guanyu Su for their guidance in developing these methods as part of 
+Theodore's master's thesis. Additional thanks to Prof Van P. Carey 
+(UC Berkeley) for his review of the PhD dissertation, in which the 
+heat transfer formulations in TUAS were further developed and validated.
