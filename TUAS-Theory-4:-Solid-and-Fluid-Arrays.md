@@ -66,6 +66,14 @@ fluid_array.lateral_link_new_power_vector(
 
 Both calls simply **push** into the lateral connection vectors. No computation happens yet. Multiple lateral connections can be accumulated — e.g. a pipe shell connected to both its fluid interior and ambient exterior.
 
+Note that `lateral_link_new_temperature_vector_avg_conductance` accepts a **single scalar conductance** which is broadcast uniformly to all nodes:
+
+```rust
+conductance_arr.fill(average_thermal_conductance);
+```
+
+Rather than computing a per-node conductance from each node's local temperature and geometry, the parent component's preprocessing code computes one representative conductance (typically evaluated at the bulk temperature) and applies it across the entire array. This avoids $N$ repeated property evaluations per lateral connection per timestep, at the cost of a small spatial averaging error — acceptable for components where the temperature variation along the array is modest relative to the radial temperature difference driving the lateral heat transfer.
+
 The back and front `SingleCVNode` objects accumulate axial enthalpy flows in their `rate_enthalpy_change_vector` through the same mechanism (via `link_heat_transfer_entity` / `link_to_front` / `link_to_back`).
 
 ### Phase 2 — Advance timestep (build and solve M·T = S)
